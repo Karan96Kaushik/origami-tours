@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,16 +31,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -47,22 +48,128 @@ private data class TourStop(
     val id: String,
     val name: String,
     val detail: String,
-    val story: String
+    val story: String,
+    val latitude: Double,
+    val longitude: Double
 )
 
 private val TourStops = listOf(
     TourStop(
         id = "01",
-        name = "St Bartholomew's Hospital",
-        detail = "The quiet courtyard",
-        story = "Begin beside the old stonework. Take a moment to notice how the courtyard softens the pace of the surrounding city before the walk turns toward Smithfield."
+        name = "Spitalfields Market",
+        detail = "Route start · Market entrance",
+        story = "The mapped walk begins at Spitalfields Market and heads east toward Whitechapel. The written guide uses Liverpool Street station as the practical start and finish point.",
+        latitude = 51.519700,
+        longitude = -0.074460
     ),
     TourStop(
         id = "02",
-        name = "Smithfield",
-        detail = "Where the lanes open up",
-        story = "Follow the curve of the streets and watch the city shift around the market. This is the final stop on the sample route; linger a little before heading back into the wider City."
+        name = "Mary Jane Kelly",
+        detail = "Whitechapel · nearby historical site",
+        story = "This waypoint marks the area associated with Mary Jane Kelly, the last of the five canonical victims. The original location was in Miller's Court, which no longer survives.",
+        latitude = 51.517503,
+        longitude = -0.073814
+    ),
+    TourStop(
+        id = "03",
+        name = "Goulston Street",
+        detail = "The apron fragment site",
+        story = "A fragment of Catherine Eddowes's apron was found in a doorway here after the Mitre Square murder. The associated message and its handling remain part of the case's disputed history.",
+        latitude = 51.516381,
+        longitude = -0.074952
+    ),
+    TourStop(
+        id = "04",
+        name = "Mitre Square",
+        detail = "Catherine Eddowes waypoint",
+        story = "Catherine Eddowes was killed in Mitre Square on 30 September 1888. The square is one of the better-known surviving locations on the route.",
+        latitude = 51.513917,
+        longitude = -0.078170
+    ),
+    TourStop(
+        id = "05",
+        name = "Hoop and Grapes",
+        detail = "Aldgate High Street",
+        story = "This timber-framed pub dates to the seventeenth century and survived the Great Fire of London. It offers a change of focus from the case toward the older built fabric of the area.",
+        latitude = 51.514191,
+        longitude = -0.074555
+    ),
+    TourStop(
+        id = "06",
+        name = "Whitechapel Bell Foundry",
+        detail = "Whitechapel Road",
+        story = "The bell foundry was established in 1570 and closed in 2017. Its history includes casting the Liberty Bell and Big Ben's Great Bell.",
+        latitude = 51.517002,
+        longitude = -0.066959
+    ),
+    TourStop(
+        id = "07",
+        name = "Royal London Hospital",
+        detail = "Whitechapel Road",
+        story = "The hospital has occupied this site since 1757. The route passes its main entrance before turning back through streets associated with the case.",
+        latitude = 51.518845,
+        longitude = -0.060039
+    ),
+    TourStop(
+        id = "08",
+        name = "Mary Ann Nichols",
+        detail = "Durward Street area",
+        story = "Mary Ann Nichols was found near Durward Street on 31 August 1888. The exact historic street layout has changed, so treat this as an area waypoint rather than a preserved scene.",
+        latitude = 51.519505,
+        longitude = -0.061541
+    ),
+    TourStop(
+        id = "09",
+        name = "Annie Chapman",
+        detail = "Hanbury Street",
+        story = "Annie Chapman was found in a yard behind 29 Hanbury Street on 8 September 1888. The original buildings and yard do not remain in their historic form.",
+        latitude = 51.520226,
+        longitude = -0.071990
+    ),
+    TourStop(
+        id = "10",
+        name = "Fournier Street",
+        detail = "Eighteenth-century streetscape",
+        story = "Fournier Street is known for its surviving eighteenth-century houses. Look for the architectural details that distinguish this stretch from the newer surrounding streets.",
+        latitude = 51.519305,
+        longitude = -0.071948
+    ),
+    TourStop(
+        id = "11",
+        name = "Ten Bells",
+        detail = "Route finish · Commercial Street",
+        story = "The Ten Bells has stood in the neighbourhood since the eighteenth century and is closely associated with the Ripper story. From here, continue toward Brushfield Street and Bishopsgate for Liverpool Street station.",
+        latitude = 51.519339,
+        longitude = -0.074362
     )
+)
+
+private val RouteTrace = listOf(
+    TourMapCoordinate(-0.074460, 51.519700),
+    TourMapCoordinate(-0.073814, 51.517503),
+    TourMapCoordinate(-0.073299, 51.516868),
+    TourMapCoordinate(-0.075166, 51.516621),
+    TourMapCoordinate(-0.074952, 51.516381),
+    TourMapCoordinate(-0.076776, 51.515266),
+    TourMapCoordinate(-0.077248, 51.515333),
+    TourMapCoordinate(-0.077902, 51.514879),
+    TourMapCoordinate(-0.077387, 51.514438),
+    TourMapCoordinate(-0.078170, 51.513917),
+    TourMapCoordinate(-0.078321, 51.513750),
+    TourMapCoordinate(-0.077387, 51.513343),
+    TourMapCoordinate(-0.076733, 51.514291),
+    TourMapCoordinate(-0.074812, 51.514865),
+    TourMapCoordinate(-0.073514, 51.514698),
+    TourMapCoordinate(-0.067055, 51.517316),
+    TourMapCoordinate(-0.066959, 51.517002),
+    TourMapCoordinate(-0.060039, 51.518845),
+    TourMapCoordinate(-0.061541, 51.519505),
+    TourMapCoordinate(-0.063021, 51.519051),
+    TourMapCoordinate(-0.063493, 51.519586),
+    TourMapCoordinate(-0.070499, 51.517362),
+    TourMapCoordinate(-0.071990, 51.520226),
+    TourMapCoordinate(-0.071948, 51.519305),
+    TourMapCoordinate(-0.074460, 51.519700)
 )
 
 @Composable
@@ -71,6 +178,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
     var visitedStops by rememberSaveable { mutableStateOf(emptySet<String>()) }
     var expandedStopId by rememberSaveable { mutableStateOf<String?>("01") }
     val nextStopId = TourStops.firstOrNull { it.id !in visitedStops }?.id
+    val uriHandler = LocalUriHandler.current
 
     Column(
         modifier = modifier
@@ -85,7 +193,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(32.dp))
 
         Text(
-            text = "THE CITY, LONDON",
+            text = "WHITECHAPEL & SPITALFIELDS",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.secondary,
             fontWeight = FontWeight.Bold,
@@ -93,7 +201,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            text = "Smithfield\nafter dark",
+            text = "The Ripper\nWalk",
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontFamily = FontFamily.Serif,
                 fontSize = 42.sp,
@@ -103,14 +211,25 @@ fun TourScreen(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            text = "A small walk through the city\nwith room to look closer.",
+            text = "An East End route through the streets\nand landmarks of Whitechapel.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             lineHeight = 24.sp
         )
         Spacer(Modifier.height(24.dp))
 
-        RouteArtwork()
+        TourMap(
+            stops = TourStops.map { stop ->
+                TourMapStop(
+                    id = stop.id,
+                    name = stop.name,
+                    latitude = stop.latitude,
+                    longitude = stop.longitude
+                )
+            },
+            routePoints = RouteTrace,
+            onStopSelected = { stopId -> expandedStopId = stopId }
+        )
         Spacer(Modifier.height(16.dp))
 
         Row(
@@ -118,9 +237,9 @@ fun TourScreen(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(0.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            RouteFact(value = "2", label = "STOPS", modifier = Modifier.weight(1f))
-            RouteFact(value = "1.4 km", label = "DISTANCE", modifier = Modifier.weight(1f))
-            RouteFact(value = "35 min", label = "AT YOUR PACE", modifier = Modifier.weight(1f))
+            RouteFact(value = "11", label = "WAYPOINTS", modifier = Modifier.weight(1f))
+            RouteFact(value = "3 hrs", label = "ALLOW", modifier = Modifier.weight(1f))
+            RouteFact(value = "Daylight", label = "ADVISED", modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(22.dp))
 
@@ -140,7 +259,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
             )
         }
         Text(
-            text = if (previewStarted) "PREVIEW OPEN · MARK STOPS AS YOU GO" else "SAMPLE ROUTE · LOCATION TRIGGERS NOT SET UP",
+            text = if (previewStarted) "ROUTE PREVIEW OPEN · MARK STOPS AS YOU GO" else "SOURCE ROUTE · LOCATION TRIGGERS NOT SET UP",
             modifier = Modifier.fillMaxWidth().padding(top = 9.dp),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -184,11 +303,25 @@ fun TourScreen(modifier: Modifier = Modifier) {
 
         Spacer(Modifier.height(18.dp))
         Text(
-            text = "This is a route preview. Stop locations and route details are sample placeholders; automatic location and audio playback are not yet connected.",
+            text = "The mapped route starts at Spitalfields Market; the written guide uses Liverpool Street station as the start and return point. Check current access and street conditions before setting out. Automatic audio playback is not yet connected.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             lineHeight = 18.sp,
             modifier = Modifier.padding(bottom = 22.dp)
+        )
+        ClickableText(
+            text = AnnotatedString("Route: London for Free · Map data: MapChannels"),
+            modifier = Modifier.padding(bottom = 24.dp),
+            style = TextStyle(
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 12.sp
+            ),
+            onClick = { offset ->
+                when {
+                    offset < 20 -> uriHandler.openUri("https://www.londonforfree.net/walks/ripper-walk/")
+                    else -> uriHandler.openUri("https://data.mapchannels.com/mc4/tourmap102.htm?feed=1095/ripper_walk_1095.kml&paninfo=1")
+                }
+            }
         )
     }
 }
@@ -242,53 +375,6 @@ private fun FoldMark() {
             end = Offset(size.width * 0.56f, size.height * 0.53f),
             strokeWidth = 1.6.dp.toPx()
         )
-    }
-}
-
-@Composable
-private fun RouteArtwork() {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(7.dp),
-        color = Color(0xFF173B35)
-    ) {
-        Box(modifier = Modifier.height(174.dp)) {
-            Canvas(Modifier.fillMaxSize()) {
-                val road = Color(0xFF41635A)
-                drawLine(road, Offset(size.width * 0.05f, size.height * 0.8f), Offset(size.width * 0.4f, size.height * 0.26f), 1.dp.toPx())
-                drawLine(road, Offset(size.width * 0.21f, size.height * 0.04f), Offset(size.width * 0.62f, size.height * 0.98f), 1.dp.toPx())
-                drawLine(road, Offset(size.width * 0.7f, 0f), Offset(size.width * 0.48f, size.height), 1.dp.toPx())
-                drawLine(road, Offset(size.width * 0.96f, size.height * 0.15f), Offset(size.width * 0.65f, size.height * 0.78f), 1.dp.toPx())
-
-                val route = Path().apply {
-                    moveTo(size.width * 0.23f, size.height * 0.68f)
-                    cubicTo(
-                        size.width * 0.34f, size.height * 0.36f,
-                        size.width * 0.56f, size.height * 0.76f,
-                        size.width * 0.73f, size.height * 0.35f
-                    )
-                }
-                drawPath(
-                    path = route,
-                    color = Color(0xFFE56B4A),
-                    style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 7.dp.toPx())))
-                )
-                drawCircle(Color(0xFFF5F1E7), radius = 5.dp.toPx(), center = Offset(size.width * 0.23f, size.height * 0.68f))
-                drawCircle(Color(0xFFE56B4A), radius = 5.dp.toPx(), center = Offset(size.width * 0.73f, size.height * 0.35f))
-            }
-            Column(modifier = Modifier.align(Alignment.TopStart).padding(16.dp)) {
-                Text("SAMPLE ROUTE", color = Color(0xFFB7C6BC), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.3.sp)
-                Spacer(Modifier.height(3.dp))
-                Text("Smithfield loop", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            }
-            Text(
-                text = "LONDON · EC1",
-                modifier = Modifier.align(Alignment.BottomEnd).padding(15.dp),
-                color = Color(0xFFB7C6BC),
-                style = MaterialTheme.typography.labelSmall,
-                letterSpacing = 1.sp
-            )
-        }
     }
 }
 
