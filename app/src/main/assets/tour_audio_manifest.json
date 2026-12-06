@@ -1,0 +1,57 @@
+{
+  "engine": "generative",
+  "region": "us-east-1",
+  "voiceId": "Amy",
+  "languageCode": "en-GB",
+  "sampleRate": "24000",
+  "clips": {
+    "ripper_overview": {
+      "file": "ripper_overview.mp3",
+      "textHash": "c70f71b6fff2d18f2a3848fc39ba8a9a5d96513a62ee1253016d96001a3449e6"
+    },
+    "ripper_stop_01": {
+      "file": "ripper_stop_01.mp3",
+      "textHash": "c423a82ee1f6fc95df06e837d956910d29d371cb2e808748ca05f3de81f63315"
+    },
+    "ripper_stop_02": {
+      "file": "ripper_stop_02.mp3",
+      "textHash": "cd6a89e21aecccbe37f26a1fcd8dbfc9a94e2bfe40b07081ce72e6d1aa5fefd0"
+    },
+    "ripper_stop_03": {
+      "file": "ripper_stop_03.mp3",
+      "textHash": "460b94f28841c0af9db1b856395edd246fd30069ed7b24ca3554277d7a08c124"
+    },
+    "ripper_stop_04": {
+      "file": "ripper_stop_04.mp3",
+      "textHash": "20eab4d436f8ccb209874304881221d3d440fd6b20ca1f83d0809b73f924d826"
+    },
+    "ripper_stop_05": {
+      "file": "ripper_stop_05.mp3",
+      "textHash": "249d10cc81dbb1587c4761420d94ef2cb088f1a52f9dd7fa4353aacf726d0758"
+    },
+    "ripper_stop_06": {
+      "file": "ripper_stop_06.mp3",
+      "textHash": "264a6a0f2ba99ed94fd876f7033460b10fae8c03ee7db7ba771d3170de57c565"
+    },
+    "ripper_stop_07": {
+      "file": "ripper_stop_07.mp3",
+      "textHash": "1b9add43e3aa102fead0a11bb7fc3b8d5b7bf57acb7f33803dc80d6599e8b670"
+    },
+    "ripper_stop_08": {
+      "file": "ripper_stop_08.mp3",
+      "textHash": "38dc9461e3b430d3fe75b1f3b80472b97af4a5d75810d3bdaf0205313995227d"
+    },
+    "ripper_stop_09": {
+      "file": "ripper_stop_09.mp3",
+      "textHash": "1f3325a1d6189b3e23edd1599e14ebc74bbb791784450a957bd0c69a8b49fbfb"
+    },
+    "ripper_stop_10": {
+      "file": "ripper_stop_10.mp3",
+      "textHash": "22207897e125859029a25fe03cd8dcbbe82d602147ad13a7062b4be075559856"
+    },
+    "ripper_stop_11": {
+      "file": "ripper_stop_11.mp3",
+      "textHash": "ae5a140d577032011edf36c33d1f4a63be000205d2297151cc6090a4d3fcd753"
+    }
+  }
+}

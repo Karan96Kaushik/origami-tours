@@ -5,19 +5,22 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.compose.ui.viewinterop.AndroidView
@@ -36,6 +40,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
@@ -57,9 +62,11 @@ fun TourMap(
     stops: List<TourMapStop>,
     routePoints: List<TourMapCoordinate>,
     onStopSelected: (String) -> Unit,
+    focusedStopId: String? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var hasLocationPermission by remember {
         mutableStateOf(context.hasLocationPermission())
@@ -76,7 +83,11 @@ fun TourMap(
     }
 
     val mapView = remember(context) {
-        Configuration.getInstance().userAgentValue = context.packageName
+        val versionName = context.packageManager
+            .getPackageInfo(context.packageName, 0)
+            .versionName ?: "unknown"
+        Configuration.getInstance().userAgentValue =
+            "Origami/$versionName (${context.packageName})"
         MapView(context).apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
@@ -108,6 +119,17 @@ fun TourMap(
     }
     val locationOverlay = remember(mapView) {
         MyLocationNewOverlay(GpsMyLocationProvider(context), mapView)
+    }
+
+    LaunchedEffect(mapView) {
+        mapView.fitRoute(routePoints)
+    }
+
+    LaunchedEffect(mapView, focusedStopId) {
+        val stop = stops.firstOrNull { it.id == focusedStopId } ?: return@LaunchedEffect
+        mapView.post {
+            mapView.controller.animateTo(GeoPoint(stop.latitude, stop.longitude))
+        }
     }
 
     DisposableEffect(mapView, lifecycleOwner) {
@@ -149,7 +171,7 @@ fun TourMap(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(330.dp)
+            .defaultMinSize(minHeight = 300.dp)
     ) {
         AndroidView(
             factory = { mapView },
@@ -168,8 +190,21 @@ fun TourMap(
                 text = "© OpenStreetMap contributors",
                 style = MaterialTheme.typography.labelSmall,
                 color = Color(0xFF33443D),
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                modifier = Modifier
+                    .clickable { uriHandler.openUri("https://www.openstreetmap.org/copyright") }
+                    .padding(horizontal = 8.dp, vertical = 5.dp)
             )
+        }
+        Surface(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp),
+            color = Color.White.copy(alpha = 0.94f),
+            shape = RoundedCornerShape(4.dp)
+        ) {
+            TextButton(onClick = { mapView.fitRoute(routePoints) }) {
+                Text("Fit route", color = Color(0xFF173B35))
+            }
         }
         Column(
             modifier = Modifier
@@ -209,6 +244,17 @@ fun TourMap(
             }
         }
     }
+}
+
+private fun MapView.fitRoute(routePoints: List<TourMapCoordinate>) {
+    if (routePoints.isEmpty()) return
+    val bounds = BoundingBox(
+        routePoints.maxOf { it.latitude },
+        routePoints.maxOf { it.longitude },
+        routePoints.minOf { it.latitude },
+        routePoints.minOf { it.longitude }
+    )
+    post { zoomToBoundingBox(bounds, true, 48) }
 }
 
 private fun Context.hasLocationPermission(): Boolean =
