@@ -217,6 +217,8 @@ private fun BrandHeader() {
 
 @Composable
 private fun FoldMark() {
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val backgroundColor = MaterialTheme.colorScheme.background
     Canvas(Modifier.size(30.dp)) {
         val fold = Path().apply {
             moveTo(size.width * 0.12f, size.height * 0.28f)
@@ -227,9 +229,9 @@ private fun FoldMark() {
             lineTo(size.width * 0.12f, size.height * 0.28f)
             close()
         }
-        drawPath(fold, color = MaterialTheme.colorScheme.primary)
+        drawPath(fold, color = primaryColor)
         drawLine(
-            color = MaterialTheme.colorScheme.background,
+            color = backgroundColor,
             start = Offset(size.width * 0.12f, size.height * 0.28f),
             end = Offset(size.width * 0.56f, size.height * 0.53f),
             strokeWidth = 1.6.dp.toPx()

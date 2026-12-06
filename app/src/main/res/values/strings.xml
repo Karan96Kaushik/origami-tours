@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Origami</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="lap">Lap</string>
+    <string name="reset">Reset</string>
+    <string name="laps_heading">Laps</string>
+    <string name="no_laps">No laps yet</string>
+    <string name="reset_title">Reset stopwatch?</string>
+    <string name="reset_message">This will clear the elapsed time and all laps.</string>
+    <string name="cancel">Cancel</string>
+    <string name="lap_item_description">Lap %1$d, lap time %2$s, total time %3$s</string>
+    <string name="elapsed_time_description">Elapsed time %1$s</string>
 </resources>
