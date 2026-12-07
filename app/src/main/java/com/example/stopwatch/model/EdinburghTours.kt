@@ -184,3 +184,135 @@ val EdinburghNewTownWalk = TourDefinition(
         TourCoordinate(-3.2082145, 55.9524878)
     )
 )
+
+val EdinburghWaterOfLeithWalk = TourDefinition(
+    id = "edinburgh-water-of-leith",
+    title = "Dean Village & Water of Leith",
+    areaLabel = "EDINBURGH · WATER OF LEITH",
+    introduction = "Follow a peaceful river section past old mills, a neoclassical well and Stockbridge.",
+    durationLabel = "1-2 hrs",
+    walkingAdvice = "Check path closures",
+    routeSummary = "A central section from Dean Village downstream via St Bernard's Well and Stockbridge to the Shore in Leith.",
+    sourceNotes = "This is a landmark-based section of the 13-mile Water of Leith Walkway, not the whole route. The Trust currently reports bridge closures and diversions; verify conditions and follow signed diversions before walking.",
+    sourceLinks = listOf(
+        TourSourceLink("Edinburgh: Water of Leith", "https://edinburgh.org/blog/discover-the-water-of-leith-walkway/"),
+        TourSourceLink("Water of Leith Conservation Trust", "https://www.waterofleith.org.uk/walkway/"),
+        TourSourceLink("Edinburgh World Heritage: Dean Village", "https://ewh.org.uk/world-heritage-sites/dean-village/"),
+        TourSourceLink("OSM attribution", "https://www.openstreetmap.org/copyright")
+    ),
+    stops = listOf(
+        TourStop(
+            id = "01",
+            name = "Dean Village",
+            detail = "Former milling community · route start",
+            story = "Dean Village grew as a milling settlement beside the Water of Leith. Its surviving buildings preserve traces of Edinburgh's industrial past, including the mills that used the river's power.",
+            latitude = 55.9522594,
+            longitude = -3.2182207
+        ),
+        TourStop(
+            id = "02",
+            name = "St Bernard's Well",
+            detail = "Neoclassical riverside well",
+            story = "A natural spring here became a destination for people seeking its waters. Alexander Nasmyth designed the domed neoclassical structure in the late eighteenth century.",
+            latitude = 55.9552770,
+            longitude = -3.2114797
+        ),
+        TourStop(
+            id = "03",
+            name = "Stockbridge",
+            detail = "Historic neighbourhood by the river",
+            story = "Stockbridge developed around a crossing of the Water of Leith. Its streets connect the riverside path with one of Edinburgh's established neighbourhoods.",
+            latitude = 55.9579716,
+            longitude = -3.2093404
+        ),
+        TourStop(
+            id = "04",
+            name = "The Shore, Leith",
+            detail = "River outflow · route finish",
+            story = "The Water of Leith reaches the Firth of Forth at Leith. The Shore reflects the area's long relationship with river traffic, docks and the port.",
+            latitude = 55.9765685,
+            longitude = -3.1692253
+        )
+    ),
+    route = listOf(
+        TourCoordinate(-3.2182207, 55.9522594),
+        TourCoordinate(-3.2114797, 55.9552770),
+        TourCoordinate(-3.2093404, 55.9579716),
+        TourCoordinate(-3.1692253, 55.9765685)
+    )
+)
+
+val EdinburghLeithHarbourWalk = TourDefinition(
+    id = "edinburgh-leith-harbour",
+    title = "Leith: Harbour & Maritime History",
+    areaLabel = "EDINBURGH · LEITH",
+    introduction = "Explore the old port, maritime institutions and the waterfront at the mouth of the Water of Leith.",
+    durationLabel = "1-2 hrs",
+    walkingAdvice = "Check venue access",
+    routeSummary = "A compact one-way waterfront walk from The Shore through Trinity House and Leith's harbour crossings to Ocean Drive.",
+    sourceNotes = "This is a suggested landmark loop, not a waymarked route. Britannia and Trinity House have their own opening arrangements; confirm access before visiting.",
+    sourceLinks = listOf(
+        TourSourceLink("Edinburgh: Leith", "https://edinburgh.org/neighbourhoods/leith/"),
+        TourSourceLink("Edinburgh: Leith historic highlights", "https://edinburgh.org/neighbourhoods/leith/things-to-do-in-leith/"),
+        TourSourceLink("Royal Yacht Britannia", "https://www.royalyachtbritannia.co.uk/"),
+        TourSourceLink("OSM attribution", "https://www.openstreetmap.org/copyright")
+    ),
+    stops = listOf(
+        TourStop(
+            id = "01",
+            name = "The Shore",
+            detail = "Historic harbour district · route start",
+            story = "Leith's harbour has served as Edinburgh's port for centuries. The Shore grew around the working waterfront and remains a visible meeting point of river and maritime history.",
+            latitude = 55.9765685,
+            longitude = -3.1692253
+        ),
+        TourStop(
+            id = "02",
+            name = "Trinity House",
+            detail = "Kirkgate · Mariners and Shipmasters",
+            story = "This Georgian building was associated with the Incorporation of Mariners and Shipmasters. Its collections interpret the navigation, ships and working lives connected with Leith's port.",
+            latitude = 55.9721884,
+            longitude = -3.1713454
+        ),
+        TourStop(
+            id = "03",
+            name = "St Mary's Star of the Sea",
+            detail = "Constitution Street",
+            story = "The church is a longstanding landmark in Leith's historic street pattern, close to the old port and the route between Kirkgate and the waterfront.",
+            latitude = 55.9731467,
+            longitude = -3.1689304
+        ),
+        TourStop(
+            id = "04",
+            name = "Victoria Swing Bridge",
+            detail = "Water of Leith harbour crossing",
+            story = "The swing bridge marks the transition between the river channel and Leith's harbour basin. It remains part of the working waterfront's network of crossings.",
+            latitude = 55.9787822,
+            longitude = -3.1699290
+        ),
+        TourStop(
+            id = "05",
+            name = "Port of Leith Distillery",
+            detail = "Whisky Quay · modern waterfront industry",
+            story = "The vertical distillery is a contemporary addition to Leith's maritime waterfront, carrying the area's long history of trade and production into a new industry.",
+            latitude = 55.9827018,
+            longitude = -3.1754809
+        ),
+        TourStop(
+            id = "06",
+            name = "Royal Yacht Britannia",
+            detail = "Ocean Drive · route finish",
+            story = "HMY Britannia served as the Royal Family's yacht from 1953 to 1997 and is now permanently berthed in Leith. The ship travelled more than one million nautical miles during its service.",
+            latitude = 55.9821463,
+            longitude = -3.1773092
+        )
+    ),
+    route = listOf(
+        TourCoordinate(-3.1692253, 55.9765685),
+        TourCoordinate(-3.1713454, 55.9721884),
+        TourCoordinate(-3.1689304, 55.9731467),
+        TourCoordinate(-3.1699290, 55.9787822),
+        TourCoordinate(-3.1754809, 55.9827018),
+        TourCoordinate(-3.1773092, 55.9821463)
+    )
+)

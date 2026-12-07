@@ -153,5 +153,7 @@ val TourCatalog: List<TourDefinition> = listOf(
     LondonBridgesWalk,
     GreenwichNauticalWalk,
     EdinburghOldTownWalk,
-    EdinburghNewTownWalk
+    EdinburghNewTownWalk,
+    EdinburghWaterOfLeithWalk,
+    EdinburghLeithHarbourWalk
 )
