@@ -146,4 +146,8 @@ val RipperWalk = TourDefinition(
     )
 )
 
-val TourCatalog: List<TourDefinition> = listOf(RipperWalk)
+val TourCatalog: List<TourDefinition> = listOf(
+    RipperWalk,
+    EdinburghOldTownWalk,
+    EdinburghNewTownWalk
+)
