@@ -69,6 +69,7 @@ fun TourMap(
     stops: List<TourMapStop>,
     routePoints: List<TourMapCoordinate>,
     onStopSelected: (String) -> Unit,
+    onExpandMap: (() -> Unit)? = null,
     focusedStopId: String? = null,
     modifier: Modifier = Modifier
 ) {
@@ -89,7 +90,7 @@ fun TourMap(
         isFollowing = granted
     }
 
-    val mapView = remember(context) {
+    val mapView = remember(context, stops, routePoints) {
         val versionName = context.packageManager
             .getPackageInfo(context.packageName, 0)
             .versionName ?: "unknown"
@@ -137,7 +138,7 @@ fun TourMap(
         MyLocationNewOverlay(GpsMyLocationProvider(context), mapView)
     }
 
-    LaunchedEffect(mapView) {
+    LaunchedEffect(mapView, routePoints) {
         mapView.fitRoute(routePoints)
     }
 
@@ -193,6 +194,19 @@ fun TourMap(
             factory = { mapView },
             modifier = Modifier.fillMaxSize()
         )
+        if (onExpandMap != null) {
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp),
+                color = Color.White.copy(alpha = 0.94f),
+                shape = RoundedCornerShape(4.dp)
+            ) {
+                TextButton(onClick = onExpandMap) {
+                    Text("Expand map", color = Color(0xFF173B35))
+                }
+            }
+        }
         Surface(
             modifier = Modifier
                 .align(Alignment.BottomStart)

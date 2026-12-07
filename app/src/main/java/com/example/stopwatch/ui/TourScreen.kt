@@ -5,6 +5,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -61,11 +64,12 @@ fun TourScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedTourId by rememberSaveable(tour.id) { mutableStateOf(tour.id) }
+    var selectedRegion by rememberSaveable(tour.id) { mutableStateOf(tourRegion(tour)) }
     var showTourMenu by remember { mutableStateOf(false) }
-    val activeTour = TourCatalog.firstOrNull { it.id == selectedTourId } ?: tour
+    val regionTours = TourCatalog.filter { tourRegion(it) == selectedRegion }
+    val activeTour = regionTours.firstOrNull { it.id == selectedTourId } ?: regionTours.firstOrNull() ?: tour
     val tourStops = activeTour.stops
     val routeTrace = activeTour.route.map { TourMapCoordinate(it.longitude, it.latitude) }
-    var previewStarted by rememberSaveable { mutableStateOf(false) }
     var visitedStops by rememberSaveable(activeTour.id) { mutableStateOf(emptySet<String>()) }
     var expandedStopId by rememberSaveable(activeTour.id) { mutableStateOf(tourStops.firstOrNull()?.id) }
     var isFullMapOpen by rememberSaveable { mutableStateOf(false) }
@@ -133,28 +137,67 @@ fun TourScreen(
             .padding(horizontal = 22.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(0.dp)
     ) {
-        BrandHeader(
-            onShowTours = if (TourCatalog.size > 1) {
-                { showTourMenu = true }
-            } else {
-                null
+        BrandHeader()
+        Spacer(Modifier.height(22.dp))
+
+        CitySwitcher(
+            selectedRegion = selectedRegion,
+            onSelect = { region ->
+                selectedRegion = region
+                selectedTourId = TourCatalog.first { tourRegion(it) == region }.id
+                isFullMapOpen = false
             }
         )
-        DropdownMenu(
-            expanded = showTourMenu,
-            onDismissRequest = { showTourMenu = false }
-        ) {
-            TourCatalog.forEach { catalogTour ->
-                DropdownMenuItem(
-                    text = { Text(catalogTour.title) },
-                    onClick = {
-                        selectedTourId = catalogTour.id
-                        showTourMenu = false
-                    }
+        Spacer(Modifier.height(14.dp))
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "$selectedRegion WALKS",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp
+                )
+                Text(
+                    text = "${regionTours.size} ${if (regionTours.size == 1) "walk" else "walks"}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            Box {
+                OutlinedButton(
+                    onClick = { showTourMenu = true },
+                    shape = RoundedCornerShape(6.dp)
+                ) {
+                    Text("Choose walk")
+                }
+                DropdownMenu(
+                    expanded = showTourMenu,
+                    onDismissRequest = { showTourMenu = false }
+                ) {
+                    regionTours.forEach { catalogTour ->
+                        DropdownMenuItem(
+                            text = {
+                                Column {
+                                    Text(catalogTour.title, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        "${catalogTour.stops.size} stops · ${catalogTour.durationLabel}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            },
+                            onClick = {
+                                selectedTourId = catalogTour.id
+                                showTourMenu = false
+                            }
+                        )
+                    }
+                }
+            }
         }
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(18.dp))
 
         Text(
             text = activeTour.areaLabel,
@@ -173,8 +216,6 @@ fun TourScreen(
             ),
             color = MaterialTheme.colorScheme.onBackground
         )
-        Spacer(Modifier.height(12.dp))
-        Text(
             text = activeTour.introduction,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -194,19 +235,14 @@ fun TourScreen(
                 },
                 routePoints = routeTrace,
                 onStopSelected = { stopId -> expandedStopId = stopId },
+                onExpandMap = {
+                    selectedMapStopId = expandedStopId ?: nextStopId ?: tourStops.first().id
+                    isFullMapOpen = true
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(330.dp)
             )
-        }
-        TextButton(
-            onClick = {
-                selectedMapStopId = expandedStopId ?: selectedMapStopId
-                isFullMapOpen = true
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Open full-screen map")
         }
         Spacer(Modifier.height(16.dp))
 
@@ -232,22 +268,25 @@ fun TourScreen(
         }
 
         Button(
-            onClick = { previewStarted = !previewStarted },
+            onClick = {
+                selectedMapStopId = nextStopId ?: tourStops.first().id
+                isFullMapOpen = true
+            },
             modifier = Modifier.fillMaxWidth().height(54.dp),
             shape = RoundedCornerShape(6.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = if (previewStarted) Color(0xFFE7E2D6) else MaterialTheme.colorScheme.primary,
-                contentColor = if (previewStarted) MaterialTheme.colorScheme.primary else Color.White
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = Color.White
             )
         ) {
             Text(
-                text = if (previewStarted) "End route preview" else "Explore this route",
+                text = if (nextStopId == null) "Review the route" else "Start walking",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
         }
         Text(
-            text = if (previewStarted) "ROUTE PREVIEW OPEN · MARK STOPS AS YOU GO" else "SOURCE ROUTE · LOCATION TRIGGERS NOT SET UP",
+            text = "MANUAL WALK · LOCATION FOLLOW IS AVAILABLE ON THE MAP",
             modifier = Modifier.fillMaxWidth().padding(top = 9.dp),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -462,7 +501,7 @@ private fun NarrationButton(
 }
 
 @Composable
-private fun BrandHeader(onShowTours: (() -> Unit)?) {
+private fun BrandHeader() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         FoldMark()
         Spacer(Modifier.width(10.dp))
@@ -473,13 +512,64 @@ private fun BrandHeader(onShowTours: (() -> Unit)?) {
             color = MaterialTheme.colorScheme.onBackground
         )
         Spacer(Modifier.weight(1f))
-        if (onShowTours != null) {
-            TextButton(onClick = onShowTours) {
-                Text("Choose walk")
+    }
+}
+
+@Composable
+private fun CitySwitcher(
+    selectedRegion: String,
+    onSelect: (String) -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = Color(0xFFE9E6DC),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(4.dp)
+                .selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            listOf("LONDON", "EDINBURGH").forEach { region ->
+                val isSelected = region == selectedRegion
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .selectable(
+                            selected = isSelected,
+                            onClick = { onSelect(region) },
+                            role = Role.RadioButton
+                        ),
+                    color = if (isSelected) Color(0xFFFFFEFA) else Color.Transparent,
+                    shape = RoundedCornerShape(6.dp),
+                    shadowElevation = if (isSelected) 1.dp else 0.dp
+                ) {
+                    Column(
+                        modifier = Modifier.padding(vertical = 11.dp, horizontal = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = region,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.6.sp
+                        )
+                        Text(
+                            text = "${TourCatalog.count { tourRegion(it) == region }} routes",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         }
     }
 }
+
+private fun tourRegion(tour: TourDefinition): String =
+    if (tour.areaLabel.startsWith("EDINBURGH", ignoreCase = true)) "EDINBURGH" else "LONDON"
 
 @Composable
 private fun FoldMark() {
