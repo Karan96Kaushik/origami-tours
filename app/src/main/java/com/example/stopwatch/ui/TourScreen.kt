@@ -17,13 +17,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -33,13 +34,12 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -51,165 +51,40 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.stopwatch.R
-
-private data class TourStop(
-    val id: String,
-    val name: String,
-    val detail: String,
-    val story: String,
-    val latitude: Double,
-    val longitude: Double
-)
-
-private val TourStops = listOf(
-    TourStop(
-        id = "01",
-        name = "Spitalfields Market",
-        detail = "Route start · Market entrance",
-        story = "The mapped walk begins at Spitalfields Market and heads east toward Whitechapel. The written guide uses Liverpool Street station as the practical start and finish point.",
-        latitude = 51.519700,
-        longitude = -0.074460
-    ),
-    TourStop(
-        id = "02",
-        name = "Mary Jane Kelly",
-        detail = "Whitechapel · nearby historical site",
-        story = "This waypoint marks the area associated with Mary Jane Kelly, the last of the five canonical victims. The original location was in Miller's Court, which no longer survives.",
-        latitude = 51.517503,
-        longitude = -0.073814
-    ),
-    TourStop(
-        id = "03",
-        name = "Goulston Street",
-        detail = "The apron fragment site",
-        story = "A fragment of Catherine Eddowes's apron was found in a doorway here after the Mitre Square murder. The associated message and its handling remain part of the case's disputed history.",
-        latitude = 51.516381,
-        longitude = -0.074952
-    ),
-    TourStop(
-        id = "04",
-        name = "Mitre Square",
-        detail = "Catherine Eddowes waypoint",
-        story = "Catherine Eddowes was killed in Mitre Square on 30 September 1888. The square is one of the better-known surviving locations on the route.",
-        latitude = 51.513917,
-        longitude = -0.078170
-    ),
-    TourStop(
-        id = "05",
-        name = "Hoop and Grapes",
-        detail = "Aldgate High Street",
-        story = "This timber-framed pub dates to the seventeenth century and survived the Great Fire of London. It offers a change of focus from the case toward the older built fabric of the area.",
-        latitude = 51.514191,
-        longitude = -0.074555
-    ),
-    TourStop(
-        id = "06",
-        name = "Whitechapel Bell Foundry",
-        detail = "Whitechapel Road",
-        story = "The bell foundry was established in 1570 and closed in 2017. Its history includes casting the Liberty Bell and Big Ben's Great Bell.",
-        latitude = 51.517002,
-        longitude = -0.066959
-    ),
-    TourStop(
-        id = "07",
-        name = "Royal London Hospital",
-        detail = "Whitechapel Road",
-        story = "The hospital has occupied this site since 1757. The route passes its main entrance before turning back through streets associated with the case.",
-        latitude = 51.518845,
-        longitude = -0.060039
-    ),
-    TourStop(
-        id = "08",
-        name = "Mary Ann Nichols",
-        detail = "Durward Street area",
-        story = "Mary Ann Nichols was found near Durward Street on 31 August 1888. The exact historic street layout has changed, so treat this as an area waypoint rather than a preserved scene.",
-        latitude = 51.519505,
-        longitude = -0.061541
-    ),
-    TourStop(
-        id = "09",
-        name = "Annie Chapman",
-        detail = "Hanbury Street",
-        story = "Annie Chapman was found in a yard behind 29 Hanbury Street on 8 September 1888. The original buildings and yard do not remain in their historic form.",
-        latitude = 51.520226,
-        longitude = -0.071990
-    ),
-    TourStop(
-        id = "10",
-        name = "Fournier Street",
-        detail = "Eighteenth-century streetscape",
-        story = "Fournier Street is known for its surviving eighteenth-century houses. Look for the architectural details that distinguish this stretch from the newer surrounding streets.",
-        latitude = 51.519305,
-        longitude = -0.071948
-    ),
-    TourStop(
-        id = "11",
-        name = "Ten Bells",
-        detail = "Route finish · Commercial Street",
-        story = "The Ten Bells has stood in the neighbourhood since the eighteenth century and is closely associated with the Ripper story. From here, continue toward Brushfield Street and Bishopsgate for Liverpool Street station.",
-        latitude = 51.519339,
-        longitude = -0.074362
-    )
-)
-
-private val RouteTrace = listOf(
-    TourMapCoordinate(-0.074460, 51.519700),
-    TourMapCoordinate(-0.073814, 51.517503),
-    TourMapCoordinate(-0.073299, 51.516868),
-    TourMapCoordinate(-0.075166, 51.516621),
-    TourMapCoordinate(-0.074952, 51.516381),
-    TourMapCoordinate(-0.076776, 51.515266),
-    TourMapCoordinate(-0.077248, 51.515333),
-    TourMapCoordinate(-0.077902, 51.514879),
-    TourMapCoordinate(-0.077387, 51.514438),
-    TourMapCoordinate(-0.078170, 51.513917),
-    TourMapCoordinate(-0.078321, 51.513750),
-    TourMapCoordinate(-0.077387, 51.513343),
-    TourMapCoordinate(-0.076733, 51.514291),
-    TourMapCoordinate(-0.074812, 51.514865),
-    TourMapCoordinate(-0.073514, 51.514698),
-    TourMapCoordinate(-0.067055, 51.517316),
-    TourMapCoordinate(-0.066959, 51.517002),
-    TourMapCoordinate(-0.060039, 51.518845),
-    TourMapCoordinate(-0.061541, 51.519505),
-    TourMapCoordinate(-0.063021, 51.519051),
-    TourMapCoordinate(-0.063493, 51.519586),
-    TourMapCoordinate(-0.070499, 51.517362),
-    TourMapCoordinate(-0.071990, 51.520226),
-    TourMapCoordinate(-0.071948, 51.519305),
-    TourMapCoordinate(-0.074460, 51.519700)
-)
-
-private val TourStop.narrationResource: Int
-    get() = when (id) {
-        "01" -> R.raw.ripper_stop_01
-        "02" -> R.raw.ripper_stop_02
-        "03" -> R.raw.ripper_stop_03
-        "04" -> R.raw.ripper_stop_04
-        "05" -> R.raw.ripper_stop_05
-        "06" -> R.raw.ripper_stop_06
-        "07" -> R.raw.ripper_stop_07
-        "08" -> R.raw.ripper_stop_08
-        "09" -> R.raw.ripper_stop_09
-        "10" -> R.raw.ripper_stop_10
-        "11" -> R.raw.ripper_stop_11
-        else -> error("Unknown tour stop id: $id")
-    }
+import com.example.stopwatch.model.TourCatalog
+import com.example.stopwatch.model.TourDefinition
+import com.example.stopwatch.model.TourStop
 
 @Composable
-fun TourScreen(modifier: Modifier = Modifier) {
+fun TourScreen(
+    tour: TourDefinition = TourCatalog.first(),
+    modifier: Modifier = Modifier
+) {
+    var selectedTourId by rememberSaveable(tour.id) { mutableStateOf(tour.id) }
+    var showTourMenu by remember { mutableStateOf(false) }
+    val activeTour = TourCatalog.firstOrNull { it.id == selectedTourId } ?: tour
+    val tourStops = activeTour.stops
+    val routeTrace = activeTour.route.map { TourMapCoordinate(it.longitude, it.latitude) }
     var previewStarted by rememberSaveable { mutableStateOf(false) }
-    var visitedStops by rememberSaveable { mutableStateOf(emptySet<String>()) }
-    var expandedStopId by rememberSaveable { mutableStateOf<String?>("01") }
+    var visitedStops by rememberSaveable(activeTour.id) { mutableStateOf(emptySet<String>()) }
+    var expandedStopId by rememberSaveable(activeTour.id) { mutableStateOf(tourStops.firstOrNull()?.id) }
     var isFullMapOpen by rememberSaveable { mutableStateOf(false) }
-    var selectedMapStopId by rememberSaveable { mutableStateOf("01") }
+    var selectedMapStopId by rememberSaveable(activeTour.id) { mutableStateOf(tourStops.first().id) }
     var activeNarrationId by remember { mutableStateOf<String?>(null) }
     var narrationIsPlaying by remember { mutableStateOf(false) }
     val narrationPlayer = remember { mutableStateOf<MediaPlayer?>(null) }
-    val nextStopId = TourStops.firstOrNull { it.id !in visitedStops }?.id
+    val nextStopId = tourStops.firstOrNull { it.id !in visitedStops }?.id
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
+
+    LaunchedEffect(activeTour.id) {
+        isFullMapOpen = false
+        activeNarrationId = null
+        narrationIsPlaying = false
+        narrationPlayer.value?.setOnCompletionListener(null)
+        narrationPlayer.value?.release()
+        narrationPlayer.value = null
+    }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -258,11 +133,31 @@ fun TourScreen(modifier: Modifier = Modifier) {
             .padding(horizontal = 22.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(0.dp)
     ) {
-        BrandHeader()
+        BrandHeader(
+            onShowTours = if (TourCatalog.size > 1) {
+                { showTourMenu = true }
+            } else {
+                null
+            }
+        )
+        DropdownMenu(
+            expanded = showTourMenu,
+            onDismissRequest = { showTourMenu = false }
+        ) {
+            TourCatalog.forEach { catalogTour ->
+                DropdownMenuItem(
+                    text = { Text(catalogTour.title) },
+                    onClick = {
+                        selectedTourId = catalogTour.id
+                        showTourMenu = false
+                    }
+                )
+            }
+        }
         Spacer(Modifier.height(32.dp))
 
         Text(
-            text = "WHITECHAPEL & SPITALFIELDS",
+            text = activeTour.areaLabel,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.secondary,
             fontWeight = FontWeight.Bold,
@@ -270,7 +165,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            text = "The Ripper\nWalk",
+            text = activeTour.title,
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontFamily = FontFamily.Serif,
                 fontSize = 42.sp,
@@ -280,26 +175,30 @@ fun TourScreen(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            text = "An East End route through the streets\nand landmarks of Whitechapel.",
+            text = activeTour.introduction,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             lineHeight = 24.sp
         )
         Spacer(Modifier.height(24.dp))
 
-        TourMap(
-            stops = TourStops.map { stop ->
-                TourMapStop(
-                    id = stop.id,
-                    name = stop.name,
-                    latitude = stop.latitude,
-                    longitude = stop.longitude
-                )
-            },
-            routePoints = RouteTrace,
-            onStopSelected = { stopId -> expandedStopId = stopId },
-            modifier = Modifier.height(330.dp)
-        )
+        if (!isFullMapOpen) {
+            TourMap(
+                stops = tourStops.map { stop ->
+                    TourMapStop(
+                        id = stop.id,
+                        name = stop.name,
+                        latitude = stop.latitude,
+                        longitude = stop.longitude
+                    )
+                },
+                routePoints = routeTrace,
+                onStopSelected = { stopId -> expandedStopId = stopId },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(330.dp)
+            )
+        }
         TextButton(
             onClick = {
                 selectedMapStopId = expandedStopId ?: selectedMapStopId
@@ -316,19 +215,21 @@ fun TourScreen(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(0.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            RouteFact(value = "11", label = "WAYPOINTS", modifier = Modifier.weight(1f))
-            RouteFact(value = "3 hrs", label = "ALLOW", modifier = Modifier.weight(1f))
-            RouteFact(value = "Daylight", label = "ADVISED", modifier = Modifier.weight(1f))
+            RouteFact(value = tourStops.size.toString(), label = "WAYPOINTS", modifier = Modifier.weight(1f))
+            RouteFact(value = activeTour.durationLabel, label = "ALLOW", modifier = Modifier.weight(1f))
+            RouteFact(value = activeTour.walkingAdvice, label = "ADVISED", modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(14.dp))
-        NarrationButton(
-            label = "Listen to overview",
-            isPlaying = activeNarrationId == "overview" && narrationIsPlaying,
-            isPaused = activeNarrationId == "overview" && !narrationIsPlaying,
-            modifier = Modifier.fillMaxWidth(),
-            onClick = { toggleNarration("overview", R.raw.ripper_overview) }
-        )
-        Spacer(Modifier.height(22.dp))
+        activeTour.overviewNarrationResource?.let { resource ->
+            NarrationButton(
+                label = "Listen to overview",
+                isPlaying = activeNarrationId == "overview" && narrationIsPlaying,
+                isPaused = activeNarrationId == "overview" && !narrationIsPlaying,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { toggleNarration("overview", resource) }
+            )
+            Spacer(Modifier.height(22.dp))
+        }
 
         Button(
             onClick = { previewStarted = !previewStarted },
@@ -362,7 +263,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = "${visitedStops.size} / ${TourStops.size} VISITED",
+                text = "${visitedStops.size} / ${tourStops.size} VISITED",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Bold,
@@ -371,7 +272,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
         }
         Spacer(Modifier.height(12.dp))
 
-        TourStops.forEach { stop ->
+        tourStops.forEach { stop ->
             StopRow(
                 stop = stop,
                 isNext = stop.id == nextStopId,
@@ -382,7 +283,9 @@ fun TourScreen(modifier: Modifier = Modifier) {
                 onToggle = {
                     expandedStopId = if (expandedStopId == stop.id) null else stop.id
                 },
-                onNarrate = { toggleNarration("stop_${stop.id}", stop.narrationResource) },
+                onNarrate = {
+                    stop.narrationResource?.let { toggleNarration("stop_${stop.id}", it) }
+                },
                 onVisit = {
                     visitedStops = visitedStops + stop.id
                     expandedStopId = null
@@ -393,31 +296,26 @@ fun TourScreen(modifier: Modifier = Modifier) {
 
         Spacer(Modifier.height(18.dp))
         Text(
-            text = "The mapped route starts at Spitalfields Market; the written guide uses Liverpool Street station as the start and return point. Check current access and street conditions before setting out. Geofence-triggered narration is not yet connected.",
+            text = "${activeTour.routeSummary} ${activeTour.sourceNotes}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             lineHeight = 18.sp,
             modifier = Modifier.padding(bottom = 22.dp)
         )
-        ClickableText(
-            text = AnnotatedString("Route: London for Free · Map data: MapChannels"),
+        Row(
             modifier = Modifier.padding(bottom = 24.dp),
-            style = TextStyle(
-                color = MaterialTheme.colorScheme.primary,
-                fontSize = 12.sp
-            ),
-            onClick = { offset ->
-                when {
-                    offset < 20 -> uriHandler.openUri("https://www.londonforfree.net/walks/ripper-walk/")
-                    else -> uriHandler.openUri("https://data.mapchannels.com/mc4/tourmap102.htm?feed=1095/ripper_walk_1095.kml&paninfo=1")
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            activeTour.sourceLinks.forEach { source ->
+                TextButton(onClick = { uriHandler.openUri(source.url) }) {
+                    Text(source.label)
                 }
             }
-        )
+        }
     }
 
-    val selectedMapStopIndex = TourStops.indexOfFirst { it.id == selectedMapStopId }
-        .coerceAtLeast(0)
-    val selectedMapStop = TourStops[selectedMapStopIndex]
+    val selectedMapStopIndex = tourStops.indexOfFirst { it.id == selectedMapStopId }.coerceAtLeast(0)
+    val selectedMapStop = tourStops[selectedMapStopIndex]
     if (isFullMapOpen) {
         Dialog(
             onDismissRequest = { isFullMapOpen = false },
@@ -443,20 +341,20 @@ fun TourScreen(modifier: Modifier = Modifier) {
                             Text("Close map")
                         }
                         Text(
-                            text = "Ripper Walk",
+                            text = activeTour.title,
                             modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "${selectedMapStopIndex + 1} / ${TourStops.size}",
+                            text = "${selectedMapStopIndex + 1} / ${tourStops.size}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     TourMap(
-                        stops = TourStops.map { stop ->
+                        stops = tourStops.map { stop ->
                             TourMapStop(
                                 id = stop.id,
                                 name = stop.name,
@@ -464,7 +362,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
                                 longitude = stop.longitude
                             )
                         },
-                        routePoints = RouteTrace,
+                        routePoints = routeTrace,
                         onStopSelected = { selectedMapStopId = it },
                         focusedStopId = selectedMapStopId,
                         modifier = Modifier.weight(1f)
@@ -484,7 +382,7 @@ fun TourScreen(modifier: Modifier = Modifier) {
                             TextButton(
                                 onClick = {
                                     val previousIndex = (selectedMapStopIndex - 1).coerceAtLeast(0)
-                                    selectedMapStopId = TourStops[previousIndex].id
+                                    selectedMapStopId = tourStops[previousIndex].id
                                 },
                                 enabled = selectedMapStopIndex > 0
                             ) {
@@ -492,10 +390,10 @@ fun TourScreen(modifier: Modifier = Modifier) {
                             }
                             TextButton(
                                 onClick = {
-                                    val nextIndex = (selectedMapStopIndex + 1).coerceAtMost(TourStops.lastIndex)
-                                    selectedMapStopId = TourStops[nextIndex].id
+                                    val nextIndex = (selectedMapStopIndex + 1).coerceAtMost(tourStops.lastIndex)
+                                    selectedMapStopId = tourStops[nextIndex].id
                                 },
-                                enabled = selectedMapStopIndex < TourStops.lastIndex
+                                enabled = selectedMapStopIndex < tourStops.lastIndex
                             ) {
                                 Text("Next")
                             }
@@ -514,15 +412,15 @@ fun TourScreen(modifier: Modifier = Modifier) {
                         )
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            NarrationButton(
-                                label = "Listen to stop",
-                                isPlaying = activeNarrationId == "stop_${selectedMapStop.id}" && narrationIsPlaying,
-                                isPaused = activeNarrationId == "stop_${selectedMapStop.id}" && !narrationIsPlaying,
-                                modifier = Modifier.weight(1f),
-                                onClick = {
-                                    toggleNarration("stop_${selectedMapStop.id}", selectedMapStop.narrationResource)
-                                }
-                            )
+                            selectedMapStop.narrationResource?.let { resource ->
+                                NarrationButton(
+                                    label = "Listen to stop",
+                                    isPlaying = activeNarrationId == "stop_${selectedMapStop.id}" && narrationIsPlaying,
+                                    isPaused = activeNarrationId == "stop_${selectedMapStop.id}" && !narrationIsPlaying,
+                                    modifier = Modifier.weight(1f),
+                                    onClick = { toggleNarration("stop_${selectedMapStop.id}", resource) }
+                                )
+                            }
                             Button(
                                 onClick = {
                                     visitedStops = visitedStops + selectedMapStop.id
@@ -564,7 +462,7 @@ private fun NarrationButton(
 }
 
 @Composable
-private fun BrandHeader() {
+private fun BrandHeader(onShowTours: (() -> Unit)?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         FoldMark()
         Spacer(Modifier.width(10.dp))
@@ -575,13 +473,11 @@ private fun BrandHeader() {
             color = MaterialTheme.colorScheme.onBackground
         )
         Spacer(Modifier.weight(1f))
-        Text(
-            text = "WALK 01",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.sp
-        )
+        if (onShowTours != null) {
+            TextButton(onClick = onShowTours) {
+                Text("Choose walk")
+            }
+        }
     }
 }
 
@@ -678,12 +574,15 @@ private fun StopRow(
                 Text(stop.story, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 21.sp)
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    NarrationButton(
-                        label = "Listen to stop",
-                        isPlaying = isPlaying,
-                        isPaused = isPaused,
-                        onClick = onNarrate
-                    )
+                    if (stop.narrationResource != null) {
+                        NarrationButton(
+                            label = "Listen to stop",
+                            isPlaying = isPlaying,
+                            isPaused = isPaused,
+                            modifier = Modifier.weight(1f),
+                            onClick = onNarrate
+                        )
+                    }
                     Button(
                         onClick = onVisit,
                         enabled = !isVisited,

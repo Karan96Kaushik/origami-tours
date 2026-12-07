@@ -6,9 +6,9 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -171,13 +171,11 @@ fun TourMap(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 300.dp)
+            .clipToBounds()
     ) {
         AndroidView(
             factory = { mapView },
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 1.dp)
+            modifier = Modifier.fillMaxSize()
         )
         Surface(
             modifier = Modifier
