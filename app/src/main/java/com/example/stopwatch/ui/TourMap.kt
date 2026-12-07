@@ -3,6 +3,13 @@ package com.example.stopwatch.ui
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Canvas
+import android.graphics.ColorFilter
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PixelFormat
+import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -101,11 +108,20 @@ fun TourMap(
                 outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
             }
             overlays.add(route)
-            stops.forEach { stop ->
+            stops.forEachIndexed { index, stop ->
                 overlays.add(
                     Marker(this).apply {
                         position = GeoPoint(stop.latitude, stop.longitude)
                         title = "${stop.id} · ${stop.name}"
+                        icon = TourPinDrawable(
+                            context = context,
+                            number = index + 1,
+                            color = when (index) {
+                                0 -> android.graphics.Color.rgb(23, 59, 53)
+                                stops.lastIndex -> android.graphics.Color.rgb(160, 70, 48)
+                                else -> android.graphics.Color.rgb(229, 107, 74)
+                            }
+                        )
                         setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         setOnMarkerClickListener { marker, _ ->
                             latestOnStopSelected(stop.id)
@@ -242,6 +258,73 @@ fun TourMap(
             }
         }
     }
+}
+
+private class TourPinDrawable(
+    context: Context,
+    private val number: Int,
+    private val color: Int
+) : Drawable() {
+    private val density = context.resources.displayMetrics.density
+    private val widthPx = 40f * density
+    private val heightPx = 48f * density
+    private val centerX = widthPx / 2f
+    private val centerY = 16f * density
+    private val radius = 13f * density
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+        style = Paint.Style.FILL
+    }
+
+    override fun draw(canvas: Canvas) {
+        val bounds = bounds
+        if (bounds.isEmpty) return
+
+        val saveCount = canvas.save()
+        canvas.translate(bounds.left.toFloat(), bounds.top.toFloat())
+        canvas.scale(
+            bounds.width() / widthPx,
+            bounds.height() / heightPx
+        )
+
+        val tail = Path().apply {
+            moveTo(centerX - 9f * density, centerY + 6f * density)
+            lineTo(centerX, heightPx - 2f * density)
+            lineTo(centerX + 9f * density, centerY + 6f * density)
+            close()
+        }
+        paint.color = android.graphics.Color.WHITE
+        canvas.drawPath(tail, paint)
+        canvas.drawCircle(centerX, centerY, radius + 2f * density, paint)
+
+        paint.color = color
+        canvas.drawPath(tail, paint)
+        canvas.drawCircle(centerX, centerY, radius, paint)
+
+        paint.color = android.graphics.Color.WHITE
+        paint.textAlign = Paint.Align.CENTER
+        paint.textSize = 11f * density
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        val baseline = centerY - (paint.ascent() + paint.descent()) / 2f
+        canvas.drawText(number.toString(), centerX, baseline, paint)
+        canvas.restoreToCount(saveCount)
+    }
+
+    override fun setAlpha(alpha: Int) {
+        paint.alpha = alpha
+        invalidateSelf()
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        paint.colorFilter = colorFilter
+        invalidateSelf()
+    }
+
+    @Deprecated("Deprecated in Android")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+
+    override fun getIntrinsicWidth(): Int = widthPx.toInt()
+
+    override fun getIntrinsicHeight(): Int = heightPx.toInt()
 }
 
 private fun MapView.fitRoute(routePoints: List<TourMapCoordinate>) {
