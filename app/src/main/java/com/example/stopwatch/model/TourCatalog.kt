@@ -148,6 +148,10 @@ val RipperWalk = TourDefinition(
 
 val TourCatalog: List<TourDefinition> = listOf(
     RipperWalk,
+    LondonCityWalk,
+    LondonLegalWalk,
+    LondonBridgesWalk,
+    GreenwichNauticalWalk,
     EdinburghOldTownWalk,
     EdinburghNewTownWalk
 )
