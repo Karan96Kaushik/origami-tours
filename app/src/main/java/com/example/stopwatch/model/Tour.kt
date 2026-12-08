@@ -15,6 +15,21 @@ data class TourStop(
     val narrationResource: Int? = null
 )
 
+enum class TourCategory(val label: String) {
+    HISTORY("History"),
+    ARCHITECTURE("Architecture"),
+    MARITIME("Maritime"),
+    SPOOKY("Spooky"),
+    GRAVEYARDS("Graveyards"),
+    CRIME("Crime"),
+    LITERARY("Literary"),
+    SCIENCE("Science"),
+    NATURE("Nature"),
+    WOMENS_HISTORY("Women's history"),
+    ROYAL_HISTORY("Royal history"),
+    COASTAL("Coastal")
+}
+
 data class TourDefinition(
     val id: String,
     val title: String,
@@ -25,6 +40,8 @@ data class TourDefinition(
     val routeSummary: String,
     val sourceNotes: String,
     val sourceLinks: List<TourSourceLink>,
+    val category: TourCategory = TourCategory.HISTORY,
+    val contentWarning: String? = null,
     val overviewNarrationResource: Int? = null,
     val stops: List<TourStop>,
     val route: List<TourCoordinate>

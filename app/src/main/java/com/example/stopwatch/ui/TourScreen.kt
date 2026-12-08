@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +33,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -65,6 +67,7 @@ import com.google.android.gms.tasks.CancellationTokenSource
 import com.example.stopwatch.model.TourCatalog
 import com.example.stopwatch.model.TourDefinition
 import com.example.stopwatch.model.TourStop
+import com.example.stopwatch.model.TourCategory
 
 private data class NearbyTourResult(
     val tour: TourDefinition,
@@ -78,14 +81,17 @@ fun TourScreen(
 ) {
     var selectedTourId by rememberSaveable(tour.id) { mutableStateOf(tour.id) }
     var selectedRegion by rememberSaveable(tour.id) { mutableStateOf(tourRegion(tour)) }
+    var selectedCategory by rememberSaveable { mutableStateOf<TourCategory?>(null) }
     var showTourMenu by remember { mutableStateOf(false) }
     var nearbyTours by remember { mutableStateOf<List<NearbyTourResult>>(emptyList()) }
     var isLocatingNearby by remember { mutableStateOf(false) }
     var nearbyError by remember { mutableStateOf<String?>(null) }
-    val regionTours = when (selectedRegion) {
+    val cityTours = when (selectedRegion) {
         NEARBY_REGION -> nearbyTours.map { it.tour }
         else -> TourCatalog.filter { tourRegion(it) == selectedRegion }
     }
+    val availableCategories = cityTours.map { it.category }.distinct()
+    val regionTours = cityTours.filter { selectedCategory == null || it.category == selectedCategory }
     val activeTour = regionTours.firstOrNull { it.id == selectedTourId } ?: regionTours.firstOrNull() ?: tour
     val tourStops = activeTour.stops
     val routeTrace = activeTour.route.map { TourMapCoordinate(it.longitude, it.latitude) }
@@ -99,6 +105,16 @@ fun TourScreen(
     val nextStopId = tourStops.firstOrNull { it.id !in visitedStops }?.id
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
+    val overviewNarrationResource = activeTour.overviewNarrationResource
+        ?: remember(activeTour.id) {
+            context.resolveTourAudioResource(activeTour.id, "overview")
+        }
+    val stopNarrationResources = remember(activeTour.id) {
+        tourStops.associate { stop ->
+            stop.id to (stop.narrationResource
+                ?: context.resolveTourAudioResource(activeTour.id, "stop_${stop.id}"))
+        }
+    }
 
     fun applyNearbyLocation(location: Location?) {
         isLocatingNearby = false
@@ -123,6 +139,7 @@ fun TourScreen(
         }.sortedBy { it.distanceMeters }
         nearbyError = null
         selectedRegion = NEARBY_REGION
+        selectedCategory = null
         selectedTourId = nearbyTours.first().tour.id
     }
 
@@ -175,6 +192,7 @@ fun TourScreen(
             return
         }
         selectedRegion = region
+        selectedCategory = null
         selectedTourId = TourCatalog.first { tourRegion(it) == region }.id
         isFullMapOpen = false
     }
@@ -246,6 +264,29 @@ fun TourScreen(
         )
         Spacer(Modifier.height(14.dp))
 
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            FilterChip(
+                selected = selectedCategory == null,
+                onClick = { selectedCategory = null },
+                label = { Text("All themes") }
+            )
+            availableCategories.forEach { category ->
+                FilterChip(
+                    selected = selectedCategory == category,
+                    onClick = {
+                        selectedCategory = if (selectedCategory == category) null else category
+                    },
+                    label = { Text(category.label) }
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+
         if (nearbyError != null) {
             Text(
                 text = nearbyError!!,
@@ -303,6 +344,7 @@ fun TourScreen(
                                         ?.let(::formatDistance)
                                     Text(
                                         listOfNotNull(
+                                            catalogTour.category.label,
                                             distanceText,
                                             "${catalogTour.stops.size} stops",
                                             catalogTour.durationLabel
@@ -332,6 +374,14 @@ fun TourScreen(
         )
         Spacer(Modifier.height(10.dp))
         Text(
+            text = activeTour.category.label.uppercase(),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.secondary,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.8.sp
+        )
+        Spacer(Modifier.height(5.dp))
+        Text(
             text = activeTour.title,
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontFamily = FontFamily.Serif,
@@ -346,6 +396,22 @@ fun TourScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             lineHeight = 24.sp
         )
+        activeTour.contentWarning?.let { warning ->
+            Spacer(Modifier.height(12.dp))
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = Color(0xFFF0E1D8),
+                shape = RoundedCornerShape(6.dp)
+            ) {
+                Text(
+                    text = "CONTENT NOTE · $warning",
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF713F32),
+                    lineHeight = 18.sp
+                )
+            }
+        }
         Spacer(Modifier.height(24.dp))
 
         if (!isFullMapOpen) {
@@ -381,7 +447,7 @@ fun TourScreen(
             RouteFact(value = activeTour.walkingAdvice, label = "ADVISED", modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(14.dp))
-        activeTour.overviewNarrationResource?.let { resource ->
+        overviewNarrationResource?.let { resource ->
             NarrationButton(
                 label = "Listen to overview",
                 isPlaying = activeNarrationId == "overview" && narrationIsPlaying,
@@ -442,13 +508,14 @@ fun TourScreen(
                 isNext = stop.id == nextStopId,
                 isVisited = stop.id in visitedStops,
                 isExpanded = stop.id == expandedStopId,
+                hasNarration = stopNarrationResources[stop.id] != null,
                 isPlaying = activeNarrationId == "stop_${stop.id}" && narrationIsPlaying,
                 isPaused = activeNarrationId == "stop_${stop.id}" && !narrationIsPlaying,
                 onToggle = {
                     expandedStopId = if (expandedStopId == stop.id) null else stop.id
                 },
                 onNarrate = {
-                    stop.narrationResource?.let { toggleNarration("stop_${stop.id}", it) }
+                    stopNarrationResources[stop.id]?.let { toggleNarration("stop_${stop.id}", it) }
                 },
                 onVisit = {
                     visitedStops = visitedStops + stop.id
@@ -576,7 +643,7 @@ fun TourScreen(
                         )
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            selectedMapStop.narrationResource?.let { resource ->
+                            stopNarrationResources[selectedMapStop.id]?.let { resource ->
                                 NarrationButton(
                                     label = "Listen to stop",
                                     isPlaying = activeNarrationId == "stop_${selectedMapStop.id}" && narrationIsPlaying,
@@ -705,6 +772,11 @@ private fun CitySwitcher(
 private fun tourRegion(tour: TourDefinition): String =
     if (tour.areaLabel.startsWith("EDINBURGH", ignoreCase = true)) "EDINBURGH" else "LONDON"
 
+private fun android.content.Context.resolveTourAudioResource(tourId: String, clipId: String): Int? {
+    val resourceName = "tour_${tourId.replace('-', '_')}_$clipId"
+    return resources.getIdentifier(resourceName, "raw", packageName).takeIf { it != 0 }
+}
+
 private fun formatDistance(meters: Float): String = when {
     meters < 1000f -> "${meters.toInt()} m away"
     else -> String.format(java.util.Locale.getDefault(), "%.1f km away", meters / 1000f)
@@ -757,6 +829,7 @@ private fun StopRow(
     isNext: Boolean,
     isVisited: Boolean,
     isExpanded: Boolean,
+    hasNarration: Boolean,
     isPlaying: Boolean,
     isPaused: Boolean,
     onToggle: () -> Unit,
@@ -805,7 +878,7 @@ private fun StopRow(
                 Text(stop.story, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 21.sp)
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (stop.narrationResource != null) {
+                    if (hasNarration) {
                         NarrationButton(
                             label = "Listen to stop",
                             isPlaying = isPlaying,

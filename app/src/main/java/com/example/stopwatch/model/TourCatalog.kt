@@ -155,5 +155,25 @@ val TourCatalog: List<TourDefinition> = listOf(
     EdinburghOldTownWalk,
     EdinburghNewTownWalk,
     EdinburghWaterOfLeithWalk,
-    EdinburghLeithHarbourWalk
+    EdinburghLeithHarbourWalk,
+    EdinburghUndergroundWalk,
+    EdinburghGothicGraveyardsWalk,
+    EdinburghBurkeHareWalk,
+    EdinburghDeaconBrodieWalk,
+    EdinburghWritersWalk,
+    EdinburghEnlightenmentWalk,
+    EdinburghArthursSeatWalk,
+    EdinburghWomenWalk,
+    EdinburghMaryQueenWalk,
+    EdinburghCramondForthWalk
+    EdinburghUndergroundWalk,
+    EdinburghGothicGraveyardsWalk,
+    EdinburghBurkeHareWalk,
+    EdinburghDeaconBrodieWalk,
+    EdinburghWritersWalk,
+    EdinburghEnlightenmentWalk,
+    EdinburghArthursSeatWalk,
+    EdinburghWomenWalk,
+    EdinburghMaryQueenWalk,
+    EdinburghCramondForthWalk
 )

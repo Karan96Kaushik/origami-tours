@@ -52,6 +52,558 @@
     "ripper_stop_11": {
       "file": "ripper_stop_11.mp3",
       "textHash": "ae5a140d577032011edf36c33d1f4a63be000205d2297151cc6090a4d3fcd753"
+    },
+    "tour_edinburgh_old_town_overview": {
+      "file": "tour_edinburgh_old_town_overview.mp3",
+      "textHash": "47eec35152a455cb79c3bf9ee090b352d9272eee10e75ab351c6021eb94e9ab0"
+    },
+    "tour_edinburgh_old_town_stop_01": {
+      "file": "tour_edinburgh_old_town_stop_01.mp3",
+      "textHash": "9a37ba1130a83daa6e0268088e60b9cc5c38ae5bb35c97dc9b33d939d4180a30"
+    },
+    "tour_edinburgh_old_town_stop_02": {
+      "file": "tour_edinburgh_old_town_stop_02.mp3",
+      "textHash": "cfd3aabe69817f466a61bc3c7e49359a8a6a10835d6abedd5480a644ec298a6f"
+    },
+    "tour_edinburgh_old_town_stop_03": {
+      "file": "tour_edinburgh_old_town_stop_03.mp3",
+      "textHash": "4c6929f6f3af516d6162b0a8b77d08ebb8a0efa642870d62c64ef6518c3c2680"
+    },
+    "tour_edinburgh_old_town_stop_04": {
+      "file": "tour_edinburgh_old_town_stop_04.mp3",
+      "textHash": "53e5ab9ede1bfd943dd4cc9a3cd32a95a585573fc381948b724d1f97aae13e04"
+    },
+    "tour_edinburgh_old_town_stop_05": {
+      "file": "tour_edinburgh_old_town_stop_05.mp3",
+      "textHash": "b4b630712ccda3ac5afd46c69c3f563cd908d0221ed0c52df16841f4e68b6025"
+    },
+    "tour_edinburgh_old_town_stop_06": {
+      "file": "tour_edinburgh_old_town_stop_06.mp3",
+      "textHash": "bb572725b8759f76891cd38663acd9ed23a119655af4c5272af3a2b88ff5921d"
+    },
+    "tour_edinburgh_old_town_stop_07": {
+      "file": "tour_edinburgh_old_town_stop_07.mp3",
+      "textHash": "94676be50171b09a3051648b66276ef7a8be29a8af8b0b153b0818811e96c014"
+    },
+    "tour_edinburgh_new_town_overview": {
+      "file": "tour_edinburgh_new_town_overview.mp3",
+      "textHash": "1ae641f8eaebff18ab195aa262eabc4051f391f81e53798ac4af7426906a4955"
+    },
+    "tour_edinburgh_new_town_stop_01": {
+      "file": "tour_edinburgh_new_town_stop_01.mp3",
+      "textHash": "bf1d65d92fe37beb4d701fa36d60ddef82bd781514444dba1dc6e236e871c65b"
+    },
+    "tour_edinburgh_new_town_stop_02": {
+      "file": "tour_edinburgh_new_town_stop_02.mp3",
+      "textHash": "50f0050a94796f9f5fca51c72954cabb5be3e7b4722b6d7bbb2479571da9a38e"
+    },
+    "tour_edinburgh_new_town_stop_03": {
+      "file": "tour_edinburgh_new_town_stop_03.mp3",
+      "textHash": "08149d5902dc04e3879964a9cc8a308a9443eb6edd37a94a83904ce73e7865d3"
+    },
+    "tour_edinburgh_new_town_stop_04": {
+      "file": "tour_edinburgh_new_town_stop_04.mp3",
+      "textHash": "0a5142aff4a523fca06fed015f6df5ed19fcf315a64687d7b7c8f027b88b54bc"
+    },
+    "tour_edinburgh_new_town_stop_05": {
+      "file": "tour_edinburgh_new_town_stop_05.mp3",
+      "textHash": "4f0310b00a8f7a100ad43368a0514fcd6566d23679cb25885b0926ce1df38a02"
+    },
+    "tour_edinburgh_new_town_stop_06": {
+      "file": "tour_edinburgh_new_town_stop_06.mp3",
+      "textHash": "9f6cd25134ff7f90b261d819c65373bf210b53b7c9f10313d6db90c34abf5aa3"
+    },
+    "tour_edinburgh_new_town_stop_07": {
+      "file": "tour_edinburgh_new_town_stop_07.mp3",
+      "textHash": "4ff49cb1b7839356d68ae3f918ba31d193176b293aa4472a2eba9203fb1c06bb"
+    },
+    "tour_edinburgh_new_town_stop_08": {
+      "file": "tour_edinburgh_new_town_stop_08.mp3",
+      "textHash": "08fc1073ed251f3ce6aeeecb7961eddfaadff77ce76236b2f1d1171dbe70fa3f"
+    },
+    "tour_edinburgh_new_town_stop_09": {
+      "file": "tour_edinburgh_new_town_stop_09.mp3",
+      "textHash": "97a8abe63ce0340e5f95a00ecfc4f8f401e76a8b36d972d30f178c47c8675b47"
+    },
+    "tour_edinburgh_water_of_leith_overview": {
+      "file": "tour_edinburgh_water_of_leith_overview.mp3",
+      "textHash": "1e4fb6a464f13be0c4e4247accebb44c42265604bab45d1fc0b1cfb375e372c3"
+    },
+    "tour_edinburgh_water_of_leith_stop_01": {
+      "file": "tour_edinburgh_water_of_leith_stop_01.mp3",
+      "textHash": "2d6d1d85c4159370c7d24beb22ae344f5ad7e123521b3d8b1fa052071a97e3bb"
+    },
+    "tour_edinburgh_water_of_leith_stop_02": {
+      "file": "tour_edinburgh_water_of_leith_stop_02.mp3",
+      "textHash": "bc6b7b5bcf8145ed3554dc50134a0945ae2ce720046f5057654b7834924c668f"
+    },
+    "tour_edinburgh_water_of_leith_stop_03": {
+      "file": "tour_edinburgh_water_of_leith_stop_03.mp3",
+      "textHash": "45d00d767bc70add82939ceba60bbda5dab8c830ebb53ca08599c8858977ed99"
+    },
+    "tour_edinburgh_water_of_leith_stop_04": {
+      "file": "tour_edinburgh_water_of_leith_stop_04.mp3",
+      "textHash": "9a2c26a2c6343a945714889016495d9b0a2c210a13bc21bc11d22176fdc85523"
+    },
+    "tour_edinburgh_leith_harbour_overview": {
+      "file": "tour_edinburgh_leith_harbour_overview.mp3",
+      "textHash": "0ee8bdee521938b203288289f0a8fd0fc6e70922b812bca652be4ae2fa62f2b8"
+    },
+    "tour_edinburgh_leith_harbour_stop_01": {
+      "file": "tour_edinburgh_leith_harbour_stop_01.mp3",
+      "textHash": "314a879c014384695fe513533137e2be78c4d18eefb4972f25de0c86f135cf29"
+    },
+    "tour_edinburgh_leith_harbour_stop_02": {
+      "file": "tour_edinburgh_leith_harbour_stop_02.mp3",
+      "textHash": "0d27d83ac554010be7881e816851a5f83831e4882d543030973c6a52214b4e87"
+    },
+    "tour_edinburgh_leith_harbour_stop_03": {
+      "file": "tour_edinburgh_leith_harbour_stop_03.mp3",
+      "textHash": "bba7a022d2f66e2da9c6ab0447d2d6625467ee9639a42ce0acb34f1d3efcde11"
+    },
+    "tour_edinburgh_leith_harbour_stop_04": {
+      "file": "tour_edinburgh_leith_harbour_stop_04.mp3",
+      "textHash": "99f7ec670a21e919fb95e900a5f46c52eab434b57c0bb0cc408608d92b51c784"
+    },
+    "tour_edinburgh_leith_harbour_stop_05": {
+      "file": "tour_edinburgh_leith_harbour_stop_05.mp3",
+      "textHash": "a2537a608b94a5812e2d3f8f1857c52f60b3e456d2ff2482302d72901b281cda"
+    },
+    "tour_edinburgh_leith_harbour_stop_06": {
+      "file": "tour_edinburgh_leith_harbour_stop_06.mp3",
+      "textHash": "22483bb6ddce0c1d9272a436e73750ec3bcbd204143145f3dc06ed1f6c155a8d"
+    },
+    "tour_london_city_great_fire_overview": {
+      "file": "tour_london_city_great_fire_overview.mp3",
+      "textHash": "45a3f8705fb5a9b0e56f3264c2d94e3f21b2922bc2285c199a2bd0b46461acad"
+    },
+    "tour_london_city_great_fire_stop_01": {
+      "file": "tour_london_city_great_fire_stop_01.mp3",
+      "textHash": "1870d6dab2b91462ff9bc4772aeb014a38e410fe20abc45809a65b96dbeb0237"
+    },
+    "tour_london_city_great_fire_stop_02": {
+      "file": "tour_london_city_great_fire_stop_02.mp3",
+      "textHash": "166ce480be29b94af7b2f2bf351e47477a97ef0f8e43fbd6b6a4c7026f8305fa"
+    },
+    "tour_london_city_great_fire_stop_03": {
+      "file": "tour_london_city_great_fire_stop_03.mp3",
+      "textHash": "395df9774b955ffd66e42a063f339ac33023cd95e2c4b691488918c5a380e674"
+    },
+    "tour_london_city_great_fire_stop_04": {
+      "file": "tour_london_city_great_fire_stop_04.mp3",
+      "textHash": "ae359dc65e261c5430b6df6a273ed6663b0fcbf5a8278c050f38dab200a9290a"
+    },
+    "tour_london_city_great_fire_stop_05": {
+      "file": "tour_london_city_great_fire_stop_05.mp3",
+      "textHash": "22d20b722ccff5eebe39aa5aa0ec97fdc2f45669ef29f3dc2089dfb681e377c3"
+    },
+    "tour_london_city_great_fire_stop_06": {
+      "file": "tour_london_city_great_fire_stop_06.mp3",
+      "textHash": "7df8a81558f98fc0d38d133b99c26e2bea77fe8e09d9a403478e88b1ec17edc5"
+    },
+    "tour_london_city_great_fire_stop_07": {
+      "file": "tour_london_city_great_fire_stop_07.mp3",
+      "textHash": "4a38eabc487b468febb107a39e67e04dcc0ea9a2ef94dcc511aa958cb0a932df"
+    },
+    "tour_london_city_great_fire_stop_08": {
+      "file": "tour_london_city_great_fire_stop_08.mp3",
+      "textHash": "f0ca61d6acb68e28ed9cb27916252d49fd824e284d63f7cb0e55b82e1fd6fb45"
+    },
+    "tour_london_city_great_fire_stop_09": {
+      "file": "tour_london_city_great_fire_stop_09.mp3",
+      "textHash": "5dda85192a178eae324dd894b61a0862e167b283dfd71248b20d993678919773"
+    },
+    "tour_london_city_great_fire_stop_10": {
+      "file": "tour_london_city_great_fire_stop_10.mp3",
+      "textHash": "e21d047293932cf51cda37eacac94fb6cada3e8cf92c8e1585dbcc3a0ff83d8f"
+    },
+    "tour_london_city_great_fire_stop_11": {
+      "file": "tour_london_city_great_fire_stop_11.mp3",
+      "textHash": "ed1249e63adc12c7e927017f273cdef7a376528de4dd15611e03a17d85cc20b7"
+    },
+    "tour_london_city_great_fire_stop_12": {
+      "file": "tour_london_city_great_fire_stop_12.mp3",
+      "textHash": "11d1048c6784d27fb6569204fbfc86a62e0f5412f734366683bdfd7439b4e9d7"
+    },
+    "tour_london_city_great_fire_stop_13": {
+      "file": "tour_london_city_great_fire_stop_13.mp3",
+      "textHash": "57a95c92316baea1fbf8e0434bd0ceb5429cb2c2f1cc06282110ec84f44cc888"
+    },
+    "tour_london_city_great_fire_stop_14": {
+      "file": "tour_london_city_great_fire_stop_14.mp3",
+      "textHash": "d1bff3da75f9e4d525629f8c21c6c1680131cc1e805622c5f91325be665e0ae0"
+    },
+    "tour_london_city_great_fire_stop_15": {
+      "file": "tour_london_city_great_fire_stop_15.mp3",
+      "textHash": "2cac4be9bbd8a25d2a6179b660682b0ce0d74d1b04b8b70c10b698f2721d6374"
+    },
+    "tour_london_city_great_fire_stop_16": {
+      "file": "tour_london_city_great_fire_stop_16.mp3",
+      "textHash": "599f300e59769c86423d16be3349829147ed58d82785a2360c93fe5a7de43325"
+    },
+    "tour_london_city_great_fire_stop_17": {
+      "file": "tour_london_city_great_fire_stop_17.mp3",
+      "textHash": "0d815017d3e8e91fe64948ba8bd618864088dff05da093934483a80bd6a9d082"
+    },
+    "tour_london_legal_history_overview": {
+      "file": "tour_london_legal_history_overview.mp3",
+      "textHash": "3c05a1272cd916db9f37d92493f2928feca4d99d15b9fcc47a4f0fef4fb05ddf"
+    },
+    "tour_london_legal_history_stop_01": {
+      "file": "tour_london_legal_history_stop_01.mp3",
+      "textHash": "7b23e4cf20020b8cb78d152a673606fcd1e59cbc98b7015a009ef5d30be3c3c1"
+    },
+    "tour_london_legal_history_stop_02": {
+      "file": "tour_london_legal_history_stop_02.mp3",
+      "textHash": "795bfebdb65533fab6f16db91caf0e4bb5693b1b5e93d998bbdd6d9a8c9e8c18"
+    },
+    "tour_london_legal_history_stop_03": {
+      "file": "tour_london_legal_history_stop_03.mp3",
+      "textHash": "5b045b169c421cf7b2c0dca6e24ef620a94d418a64c39fea8c35d7edfb616302"
+    },
+    "tour_london_legal_history_stop_04": {
+      "file": "tour_london_legal_history_stop_04.mp3",
+      "textHash": "4afc31992f15582716e7dce3c938543ec0f0b415771084735226f59c092f373e"
+    },
+    "tour_london_legal_history_stop_05": {
+      "file": "tour_london_legal_history_stop_05.mp3",
+      "textHash": "7968924e87b5f784e217405cb8d6af5fb4b24e5f3acc57905c4ccdc0f3ebdd4e"
+    },
+    "tour_london_legal_history_stop_06": {
+      "file": "tour_london_legal_history_stop_06.mp3",
+      "textHash": "dc08f6b6b2d5592705b1caad14fa25d6b70d4934332a5fe1569a6cee2eddeaed"
+    },
+    "tour_london_legal_history_stop_07": {
+      "file": "tour_london_legal_history_stop_07.mp3",
+      "textHash": "640f8eba8d7ee27e3f79c05a41fdce428b271d34a5127cdec59eb1a3170ea300"
+    },
+    "tour_london_legal_history_stop_08": {
+      "file": "tour_london_legal_history_stop_08.mp3",
+      "textHash": "385142ac97b38a645a78d762466c0349c1eb4c60eff3cbe3b42c5b4e1286cf9d"
+    },
+    "tour_london_legal_history_stop_09": {
+      "file": "tour_london_legal_history_stop_09.mp3",
+      "textHash": "b82f1cc29eb126d36b44bbada929a57095f905d7fe0d2bc42855c12a785c2f57"
+    },
+    "tour_london_legal_history_stop_10": {
+      "file": "tour_london_legal_history_stop_10.mp3",
+      "textHash": "985c0e9869d3e033a2a0b2bf662e675ac18c52c7b3bcaa0f3c8d91f5bc41ac04"
+    },
+    "tour_london_thames_bridges_overview": {
+      "file": "tour_london_thames_bridges_overview.mp3",
+      "textHash": "59acdb2ae8c42f8c7786969a7cb38f7869a31de512f9cb468a5cbc4d3c24480e"
+    },
+    "tour_london_thames_bridges_stop_01": {
+      "file": "tour_london_thames_bridges_stop_01.mp3",
+      "textHash": "28f321a0258943b0a12cffc9f87e276a6b975716d7b4f09a7b3cec5d02a2a574"
+    },
+    "tour_london_thames_bridges_stop_02": {
+      "file": "tour_london_thames_bridges_stop_02.mp3",
+      "textHash": "e3a408d48697e9a8e7777e70ce0b0fb2ad690190ca4a88f5b3f247e1539bb541"
+    },
+    "tour_london_thames_bridges_stop_03": {
+      "file": "tour_london_thames_bridges_stop_03.mp3",
+      "textHash": "c7e2d88294b886df205659dab199b2bf57c70bfc493aca20579afd715771a057"
+    },
+    "tour_london_thames_bridges_stop_04": {
+      "file": "tour_london_thames_bridges_stop_04.mp3",
+      "textHash": "7aa740358a42357e814ef515f32969f70ee185e21b3d570de72bddd3e2b17844"
+    },
+    "tour_london_thames_bridges_stop_05": {
+      "file": "tour_london_thames_bridges_stop_05.mp3",
+      "textHash": "5cd58538080b8f78fd7b223e4b9d16a583be5cf9a9734acadadfb45ddeb28d88"
+    },
+    "tour_london_thames_bridges_stop_06": {
+      "file": "tour_london_thames_bridges_stop_06.mp3",
+      "textHash": "f65dbff6cb1c0b09184bda94581fa2b5e344e1bd4abeab4bd427820bf657951f"
+    },
+    "tour_london_thames_bridges_stop_07": {
+      "file": "tour_london_thames_bridges_stop_07.mp3",
+      "textHash": "611227ae1f96671c974e8d59bfff8d3185b57043c22d4ae553ce5358d7851fd8"
+    },
+    "tour_london_thames_bridges_stop_08": {
+      "file": "tour_london_thames_bridges_stop_08.mp3",
+      "textHash": "ecb89cd1b5a407f5c34f011fecc404eff7acefb4f070d59815ba7fd9aa96676c"
+    },
+    "tour_greenwich_nautical_overview": {
+      "file": "tour_greenwich_nautical_overview.mp3",
+      "textHash": "df773deefdb53c05540fd093905fe2713ecb7ffa061e2111217516f3888e1cc4"
+    },
+    "tour_greenwich_nautical_stop_01": {
+      "file": "tour_greenwich_nautical_stop_01.mp3",
+      "textHash": "052cda18cebafca549794c37cca63b587308d511305fada7f7c839acb2dff721"
+    },
+    "tour_greenwich_nautical_stop_02": {
+      "file": "tour_greenwich_nautical_stop_02.mp3",
+      "textHash": "61d0199e7e5ec3457df4a687b2a7d8689a6708566cadac336e1ffac1042b9083"
+    },
+    "tour_greenwich_nautical_stop_03": {
+      "file": "tour_greenwich_nautical_stop_03.mp3",
+      "textHash": "9829acb57854bf73cbe54e1ba2fd15ca1eed245cb32adb8c9ad58d24996de6b4"
+    },
+    "tour_greenwich_nautical_stop_04": {
+      "file": "tour_greenwich_nautical_stop_04.mp3",
+      "textHash": "53e91a1890d392583d4b3a135f069500c1e2fa1117135ed9f9de12562614f7aa"
+    },
+    "tour_greenwich_nautical_stop_05": {
+      "file": "tour_greenwich_nautical_stop_05.mp3",
+      "textHash": "af9ed235bd69cc0cb56ab946ea7fcc89aeb519ac9f9519fb637f6b7de43ee3df"
+    },
+    "tour_greenwich_nautical_stop_06": {
+      "file": "tour_greenwich_nautical_stop_06.mp3",
+      "textHash": "cf3581b51f571cad30cf07dda6e0649b2fb8b4398c6753f0165ae4871665bf8e"
+    },
+    "tour_greenwich_nautical_stop_07": {
+      "file": "tour_greenwich_nautical_stop_07.mp3",
+      "textHash": "2e29d7b9b9657773d5d221d537458114edacca66d5821d38712b3b1e8315b45a"
+    },
+    "tour_greenwich_nautical_stop_08": {
+      "file": "tour_greenwich_nautical_stop_08.mp3",
+      "textHash": "ca6d7f021366617f29ed4e4781603809e0d09ecaefdde2fd295d0134fe8ad9d4"
+    },
+    "tour_greenwich_nautical_stop_09": {
+      "file": "tour_greenwich_nautical_stop_09.mp3",
+      "textHash": "55c36e7a894662239b372bfe4a1026637d35b304d84ea68236c35c77637f2ed8"
+    },
+    "tour_edinburgh_underground_haunted_overview": {
+      "file": "tour_edinburgh_underground_haunted_overview.mp3",
+      "textHash": "1f5df9bab8a22d94eedc763cbe6a188243349630c48e52797919b50bcccb67f8"
+    },
+    "tour_edinburgh_underground_haunted_stop_01": {
+      "file": "tour_edinburgh_underground_haunted_stop_01.mp3",
+      "textHash": "2539a1534e9dc42f838d4f088210013b62acd28e0fbc1772b4aa93c69ddc73f1"
+    },
+    "tour_edinburgh_underground_haunted_stop_02": {
+      "file": "tour_edinburgh_underground_haunted_stop_02.mp3",
+      "textHash": "b7949cfe9ffebcb95011d70196a76b8477af8bf2c4e67d47ed5d3d5d826ae735"
+    },
+    "tour_edinburgh_underground_haunted_stop_03": {
+      "file": "tour_edinburgh_underground_haunted_stop_03.mp3",
+      "textHash": "bbc6f2709bcb4e225038b7b892ca02436bf0dbcde234ab16b61ff88a3d27ea97"
+    },
+    "tour_edinburgh_underground_haunted_stop_04": {
+      "file": "tour_edinburgh_underground_haunted_stop_04.mp3",
+      "textHash": "cfd3aabe69817f466a61bc3c7e49359a8a6a10835d6abedd5480a644ec298a6f"
+    },
+    "tour_edinburgh_underground_haunted_stop_05": {
+      "file": "tour_edinburgh_underground_haunted_stop_05.mp3",
+      "textHash": "4c6929f6f3af516d6162b0a8b77d08ebb8a0efa642870d62c64ef6518c3c2680"
+    },
+    "tour_edinburgh_gothic_graveyards_overview": {
+      "file": "tour_edinburgh_gothic_graveyards_overview.mp3",
+      "textHash": "97d6a24d05c45db646b6815a60eb901d744689c9f95a5d746be65f930b982865"
+    },
+    "tour_edinburgh_gothic_graveyards_stop_01": {
+      "file": "tour_edinburgh_gothic_graveyards_stop_01.mp3",
+      "textHash": "5ec62f6c9945b45b853ee3043ee23845789531bbd2a487413d476da6094bbb57"
+    },
+    "tour_edinburgh_gothic_graveyards_stop_02": {
+      "file": "tour_edinburgh_gothic_graveyards_stop_02.mp3",
+      "textHash": "4f47bfcc601e7f93c28bbffd61decc0ff4e62ed5a7e0f43bc9707a554a1684b0"
+    },
+    "tour_edinburgh_gothic_graveyards_stop_03": {
+      "file": "tour_edinburgh_gothic_graveyards_stop_03.mp3",
+      "textHash": "108386ff5674f6afd4ff4b656e4b476a9f21de860f9f39a342d2ea513bb95592"
+    },
+    "tour_edinburgh_gothic_graveyards_stop_04": {
+      "file": "tour_edinburgh_gothic_graveyards_stop_04.mp3",
+      "textHash": "9883cd9b8b182de07ff6473c093479b3910dfa8ec6e8dcf1647668e58ca92ab9"
+    },
+    "tour_edinburgh_burke_hare_overview": {
+      "file": "tour_edinburgh_burke_hare_overview.mp3",
+      "textHash": "114dd54b955c0d657b539e66ef1960874e819b90f6fb825624ebcd0a31937886"
+    },
+    "tour_edinburgh_burke_hare_stop_01": {
+      "file": "tour_edinburgh_burke_hare_stop_01.mp3",
+      "textHash": "ba9b3975cec68ec77f34d511f8759cdf22d7b04f81d293ab78b444e5bde9e3fb"
+    },
+    "tour_edinburgh_burke_hare_stop_02": {
+      "file": "tour_edinburgh_burke_hare_stop_02.mp3",
+      "textHash": "cfd3aabe69817f466a61bc3c7e49359a8a6a10835d6abedd5480a644ec298a6f"
+    },
+    "tour_edinburgh_burke_hare_stop_03": {
+      "file": "tour_edinburgh_burke_hare_stop_03.mp3",
+      "textHash": "1eea0aaf43538b725a02881439a818212f75acee22d7007b5193780cc4a75da1"
+    },
+    "tour_edinburgh_burke_hare_stop_04": {
+      "file": "tour_edinburgh_burke_hare_stop_04.mp3",
+      "textHash": "b4b23df040860a93043faec0e2d8c944c279002f06ce403471ae83d91d423067"
+    },
+    "tour_edinburgh_burke_hare_stop_05": {
+      "file": "tour_edinburgh_burke_hare_stop_05.mp3",
+      "textHash": "4c6929f6f3af516d6162b0a8b77d08ebb8a0efa642870d62c64ef6518c3c2680"
+    },
+    "tour_edinburgh_deacon_brodie_overview": {
+      "file": "tour_edinburgh_deacon_brodie_overview.mp3",
+      "textHash": "8438c77c5e8df987c221d2c6f874ec7f3824fa6964729b87b051624358e005e4"
+    },
+    "tour_edinburgh_deacon_brodie_stop_01": {
+      "file": "tour_edinburgh_deacon_brodie_stop_01.mp3",
+      "textHash": "0445bdb9bd1345232911f57167e481534958e7d24f29c1a88e66039092f136f7"
+    },
+    "tour_edinburgh_deacon_brodie_stop_02": {
+      "file": "tour_edinburgh_deacon_brodie_stop_02.mp3",
+      "textHash": "b2a13ade4c3f2792e106dd8ad5ed7d053ec66d94568934c182b4827d4628262f"
+    },
+    "tour_edinburgh_deacon_brodie_stop_03": {
+      "file": "tour_edinburgh_deacon_brodie_stop_03.mp3",
+      "textHash": "16399d48b9a1c2fa00b69c0cfe759f9e4863925ee7265a0ee043d90b3857aeb2"
+    },
+    "tour_edinburgh_deacon_brodie_stop_04": {
+      "file": "tour_edinburgh_deacon_brodie_stop_04.mp3",
+      "textHash": "67a4318fb15e1bb47b09c746db71c4c363672683dc62f84fb35b978159ff3cc1"
+    },
+    "tour_edinburgh_writers_overview": {
+      "file": "tour_edinburgh_writers_overview.mp3",
+      "textHash": "0a9d98052c9f03419d361e6224d932594290205a09152133d95427307d202783"
+    },
+    "tour_edinburgh_writers_stop_01": {
+      "file": "tour_edinburgh_writers_stop_01.mp3",
+      "textHash": "6ff249c46a4420733638ee5ee8711c3d5c0d16a370e5411f9765efb2c74f6cbb"
+    },
+    "tour_edinburgh_writers_stop_02": {
+      "file": "tour_edinburgh_writers_stop_02.mp3",
+      "textHash": "50f0050a94796f9f5fca51c72954cabb5be3e7b4722b6d7bbb2479571da9a38e"
+    },
+    "tour_edinburgh_writers_stop_03": {
+      "file": "tour_edinburgh_writers_stop_03.mp3",
+      "textHash": "788fdb6c8611baa31283e57faae710baeebf26e0a1cdd49077e1477c271bdce3"
+    },
+    "tour_edinburgh_writers_stop_04": {
+      "file": "tour_edinburgh_writers_stop_04.mp3",
+      "textHash": "2d95b3ffcee042883babd3a4c6ba303542930863e3c4345bb9c9d77394900438"
+    },
+    "tour_edinburgh_writers_stop_05": {
+      "file": "tour_edinburgh_writers_stop_05.mp3",
+      "textHash": "736b34e3119123677fe34d0b7491facfd1974201a731c4edbe2d12c7d4d9d3f6"
+    },
+    "tour_edinburgh_writers_stop_06": {
+      "file": "tour_edinburgh_writers_stop_06.mp3",
+      "textHash": "d778c6b89d21e1345d0d7df65cc5f24a98173221cfe0b10009b84f2d7edcbec7"
+    },
+    "tour_edinburgh_enlightenment_science_overview": {
+      "file": "tour_edinburgh_enlightenment_science_overview.mp3",
+      "textHash": "61adfdd8e316b91a1123bd4bc5f5466cb277efa2e19b4b27f7812db3533fde93"
+    },
+    "tour_edinburgh_enlightenment_science_stop_01": {
+      "file": "tour_edinburgh_enlightenment_science_stop_01.mp3",
+      "textHash": "b4b23df040860a93043faec0e2d8c944c279002f06ce403471ae83d91d423067"
+    },
+    "tour_edinburgh_enlightenment_science_stop_02": {
+      "file": "tour_edinburgh_enlightenment_science_stop_02.mp3",
+      "textHash": "bee63f293c68a1f4b6abbf093b04b69cba35ca77f970441c20f8c55f23768fe9"
+    },
+    "tour_edinburgh_enlightenment_science_stop_03": {
+      "file": "tour_edinburgh_enlightenment_science_stop_03.mp3",
+      "textHash": "0f2afb7525e8132c4cf8cae91f47a4dd1f59c268ae635058687309f0f37fef26"
+    },
+    "tour_edinburgh_enlightenment_science_stop_04": {
+      "file": "tour_edinburgh_enlightenment_science_stop_04.mp3",
+      "textHash": "c56fc903e57877dccf333be8ae004bc5d562d9ee92abd30b1b9f483bc3684ac3"
+    },
+    "tour_edinburgh_enlightenment_science_stop_05": {
+      "file": "tour_edinburgh_enlightenment_science_stop_05.mp3",
+      "textHash": "d641a42db14dea04d3bd1e89d27d2e43f6de3375d6baba8b96dcfe9fefdebb6e"
+    },
+    "tour_edinburgh_enlightenment_science_stop_06": {
+      "file": "tour_edinburgh_enlightenment_science_stop_06.mp3",
+      "textHash": "fb1bf273b84c7246b241b89d79fcbcdd3508ac4c9a3b974e6c97721b8af4f7dd"
+    },
+    "tour_edinburgh_arthurs_seat_overview": {
+      "file": "tour_edinburgh_arthurs_seat_overview.mp3",
+      "textHash": "e39ef9458782cf834060c2affa2e83f9c3805311850897ddf81c38db3e7aa2ab"
+    },
+    "tour_edinburgh_arthurs_seat_stop_01": {
+      "file": "tour_edinburgh_arthurs_seat_stop_01.mp3",
+      "textHash": "556683082bef651506648f85dab1eb001344fda927799f57c70cdfbcd323af57"
+    },
+    "tour_edinburgh_arthurs_seat_stop_02": {
+      "file": "tour_edinburgh_arthurs_seat_stop_02.mp3",
+      "textHash": "616e21afc802c6ea97294639e300c010c8a1be736639a5f235516f8d418db5c7"
+    },
+    "tour_edinburgh_arthurs_seat_stop_03": {
+      "file": "tour_edinburgh_arthurs_seat_stop_03.mp3",
+      "textHash": "d94a2d5a381d73592b6fcbf3f04f73ae7c63291825c85bdb8d1b7558cec5f8c3"
+    },
+    "tour_edinburgh_arthurs_seat_stop_04": {
+      "file": "tour_edinburgh_arthurs_seat_stop_04.mp3",
+      "textHash": "fb1bf273b84c7246b241b89d79fcbcdd3508ac4c9a3b974e6c97721b8af4f7dd"
+    },
+    "tour_edinburgh_arthurs_seat_stop_05": {
+      "file": "tour_edinburgh_arthurs_seat_stop_05.mp3",
+      "textHash": "c5fb3335e0a865ff717d806930cf9e7df23faff274c7bcb6fd04d4017a103b01"
+    },
+    "tour_edinburgh_arthurs_seat_stop_06": {
+      "file": "tour_edinburgh_arthurs_seat_stop_06.mp3",
+      "textHash": "c478350db48d7dc9b2b8a33db802a7980cb9854ccb7d2f4a38cd3a58fc4f1f81"
+    },
+    "tour_edinburgh_arthurs_seat_stop_07": {
+      "file": "tour_edinburgh_arthurs_seat_stop_07.mp3",
+      "textHash": "730084fd559d6036fe0007d3d178a0ab219cc3fe86fbe42fed613be5fc9c865a"
+    },
+    "tour_edinburgh_women_history_overview": {
+      "file": "tour_edinburgh_women_history_overview.mp3",
+      "textHash": "aa432d61fc93e3cb35506a87455eaa66f12fe2e75a6b7bc5f4da8a1bac3c8956"
+    },
+    "tour_edinburgh_women_history_stop_01": {
+      "file": "tour_edinburgh_women_history_stop_01.mp3",
+      "textHash": "53e5ab9ede1bfd943dd4cc9a3cd32a95a585573fc381948b724d1f97aae13e04"
+    },
+    "tour_edinburgh_women_history_stop_02": {
+      "file": "tour_edinburgh_women_history_stop_02.mp3",
+      "textHash": "cfd3aabe69817f466a61bc3c7e49359a8a6a10835d6abedd5480a644ec298a6f"
+    },
+    "tour_edinburgh_women_history_stop_03": {
+      "file": "tour_edinburgh_women_history_stop_03.mp3",
+      "textHash": "0f2afb7525e8132c4cf8cae91f47a4dd1f59c268ae635058687309f0f37fef26"
+    },
+    "tour_edinburgh_women_history_stop_04": {
+      "file": "tour_edinburgh_women_history_stop_04.mp3",
+      "textHash": "09a35f1246cfc3fc49b0a88c58b6b81d94cf1ce94e346e171c8729a50fab2503"
+    },
+    "tour_edinburgh_mary_queen_scots_overview": {
+      "file": "tour_edinburgh_mary_queen_scots_overview.mp3",
+      "textHash": "cfb89db6160a42c45c9302385990992162a3413b61a86e88d9220596dd367947"
+    },
+    "tour_edinburgh_mary_queen_scots_stop_01": {
+      "file": "tour_edinburgh_mary_queen_scots_stop_01.mp3",
+      "textHash": "9a37ba1130a83daa6e0268088e60b9cc5c38ae5bb35c97dc9b33d939d4180a30"
+    },
+    "tour_edinburgh_mary_queen_scots_stop_02": {
+      "file": "tour_edinburgh_mary_queen_scots_stop_02.mp3",
+      "textHash": "b4b630712ccda3ac5afd46c69c3f563cd908d0221ed0c52df16841f4e68b6025"
+    },
+    "tour_edinburgh_mary_queen_scots_stop_03": {
+      "file": "tour_edinburgh_mary_queen_scots_stop_03.mp3",
+      "textHash": "bb572725b8759f76891cd38663acd9ed23a119655af4c5272af3a2b88ff5921d"
+    },
+    "tour_edinburgh_mary_queen_scots_stop_04": {
+      "file": "tour_edinburgh_mary_queen_scots_stop_04.mp3",
+      "textHash": "7cbbd3bbdcd6dbf7fe681913e1c9bdf19000a5e259a91c443eba3ade9f496066"
+    },
+    "tour_edinburgh_mary_queen_scots_stop_05": {
+      "file": "tour_edinburgh_mary_queen_scots_stop_05.mp3",
+      "textHash": "94676be50171b09a3051648b66276ef7a8be29a8af8b0b153b0818811e96c014"
+    },
+    "tour_edinburgh_cramond_forth_overview": {
+      "file": "tour_edinburgh_cramond_forth_overview.mp3",
+      "textHash": "9d33ee044e12cf86ba7795f641b8c582afa691d107ce031f6cf20327d1400f7b"
+    },
+    "tour_edinburgh_cramond_forth_stop_01": {
+      "file": "tour_edinburgh_cramond_forth_stop_01.mp3",
+      "textHash": "6c97c3efd6b8e76b294c3cf228fece493ecc81eaea850352f6a3c5f8cb2af594"
+    },
+    "tour_edinburgh_cramond_forth_stop_02": {
+      "file": "tour_edinburgh_cramond_forth_stop_02.mp3",
+      "textHash": "1b7f419468874bd9bc302176c17809a9b32cd26c0267952bb23def9f93bee6e2"
+    },
+    "tour_edinburgh_cramond_forth_stop_03": {
+      "file": "tour_edinburgh_cramond_forth_stop_03.mp3",
+      "textHash": "3b976b4467eccbf3de3c118b23feeef107338bf1f779d39b5d874fa5ceac38af"
+    },
+    "tour_edinburgh_cramond_forth_stop_04": {
+      "file": "tour_edinburgh_cramond_forth_stop_04.mp3",
+      "textHash": "f42a4b489f24cffc7219b262eb1ef0efabcf64d38994536ac1dcd8be9e63bb81"
     }
   }
 }
