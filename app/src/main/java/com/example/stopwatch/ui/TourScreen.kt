@@ -517,6 +517,7 @@ fun TourScreen(
                 onToggle = {
                     expandedStopId = if (expandedStopId == stop.id) null else stop.id
                 },
+                onOpenMaps = { uriHandler.openUri(googleMapsUrl(stop)) },
                 onNarrate = {
                     stopNarrationResources[stop.id]?.let { toggleNarration("stop_${stop.id}", it) }
                 },
@@ -652,8 +653,13 @@ fun TourScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2
                         )
-                        TextButton(onClick = { showStopStory = true }) {
-                            Text("More about this stop")
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            TextButton(onClick = { showStopStory = true }) {
+                                Text("More about this stop")
+                            }
+                            TextButton(onClick = { uriHandler.openUri(googleMapsUrl(selectedMapStop)) }) {
+                                Text("Google Maps")
+                            }
                         }
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -735,11 +741,17 @@ fun TourScreen(
                                         lineHeight = 24.sp
                                     )
                                 }
-                                Spacer(Modifier.height(12.dp))
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.End
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
+                                    TextButton(
+                                        onClick = {
+                                            uriHandler.openUri(googleMapsUrl(selectedMapStop))
+                                        }
+                                    ) {
+                                        Text("Open in Google Maps")
+                                    }
                                     TextButton(onClick = { showStopStory = false }) {
                                         Text("Close")
                                     }
@@ -866,6 +878,9 @@ private fun formatDistance(meters: Float): String = when {
     else -> String.format(java.util.Locale.getDefault(), "%.1f km away", meters / 1000f)
 }
 
+private fun googleMapsUrl(stop: TourStop): String =
+    "https://www.google.com/maps/search/?api=1&query=${stop.latitude},${stop.longitude}"
+
 private const val NEARBY_REGION = "NEARBY"
 
 @Composable
@@ -917,6 +932,7 @@ private fun StopRow(
     isPlaying: Boolean,
     isPaused: Boolean,
     onToggle: () -> Unit,
+    onOpenMaps: () -> Unit,
     onNarrate: () -> Unit,
     onVisit: () -> Unit
 ) {
@@ -973,6 +989,10 @@ private fun StopRow(
                     Text(info, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 21.sp)
                 }
                 Spacer(Modifier.height(10.dp))
+                TextButton(onClick = onOpenMaps) {
+                    Text("Open in Google Maps")
+                }
+                Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (hasNarration) {
                         NarrationButton(
