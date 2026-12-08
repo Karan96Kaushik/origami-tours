@@ -98,6 +98,7 @@ fun TourScreen(
     var visitedStops by rememberSaveable(activeTour.id) { mutableStateOf(emptySet<String>()) }
     var expandedStopId by rememberSaveable(activeTour.id) { mutableStateOf(tourStops.firstOrNull()?.id) }
     var isFullMapOpen by rememberSaveable { mutableStateOf(false) }
+    var showStopStory by rememberSaveable { mutableStateOf(false) }
     var selectedMapStopId by rememberSaveable(activeTour.id) { mutableStateOf(tourStops.first().id) }
     var activeNarrationId by remember { mutableStateOf<String?>(null) }
     var narrationIsPlaying by remember { mutableStateOf(false) }
@@ -195,10 +196,12 @@ fun TourScreen(
         selectedCategory = null
         selectedTourId = TourCatalog.first { tourRegion(it) == region }.id
         isFullMapOpen = false
+        showStopStory = false
     }
 
     LaunchedEffect(activeTour.id) {
         isFullMapOpen = false
+        showStopStory = false
         activeNarrationId = null
         narrationIsPlaying = false
         narrationPlayer.value?.setOnCompletionListener(null)
@@ -549,7 +552,10 @@ fun TourScreen(
     val selectedMapStop = tourStops[selectedMapStopIndex]
     if (isFullMapOpen) {
         Dialog(
-            onDismissRequest = { isFullMapOpen = false },
+            onDismissRequest = {
+                isFullMapOpen = false
+                showStopStory = false
+            },
             properties = DialogProperties(usePlatformDefaultWidth = false)
         ) {
             Surface(
@@ -568,7 +574,12 @@ fun TourScreen(
                             .padding(horizontal = 12.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TextButton(onClick = { isFullMapOpen = false }) {
+                        TextButton(
+                            onClick = {
+                                isFullMapOpen = false
+                                showStopStory = false
+                            }
+                        ) {
                             Text("Close map")
                         }
                         Text(
@@ -641,6 +652,9 @@ fun TourScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2
                         )
+                        TextButton(onClick = { showStopStory = true }) {
+                            Text("More about this stop")
+                        }
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             stopNarrationResources[selectedMapStop.id]?.let { resource ->
@@ -660,6 +674,76 @@ fun TourScreen(
                                 shape = RoundedCornerShape(5.dp)
                             ) {
                                 Text(if (selectedMapStop.id in visitedStops) "Visited" else "Mark visited")
+                            }
+                        }
+                    }
+                }
+                if (showStopStory && isFullMapOpen) {
+                    Dialog(onDismissRequest = { showStopStory = false }) {
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surface
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(24.dp)
+                            ) {
+                                Text(
+                                    text = "ABOUT THIS STOP",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.8.sp
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    text = selectedMapStop.name,
+                                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = FontFamily.Serif),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = selectedMapStop.detail,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(Modifier.height(16.dp))
+                                Text(
+                                    text = selectedMapStop.story,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    lineHeight = 24.sp
+                                )
+                                selectedMapStop.additionalInfo?.let { info ->
+                                    Spacer(Modifier.height(16.dp))
+                                    Text(
+                                        text = "INTERESTING FACT",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 0.8.sp
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        text = info,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        lineHeight = 24.sp
+                                    )
+                                }
+                                Spacer(Modifier.height(12.dp))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.End
+                                ) {
+                                    TextButton(onClick = { showStopStory = false }) {
+                                        Text("Close")
+                                    }
+                                }
                             }
                         }
                     }
@@ -876,6 +960,18 @@ private fun StopRow(
             if (isExpanded) {
                 Spacer(Modifier.height(14.dp))
                 Text(stop.story, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 21.sp)
+                stop.additionalInfo?.let { info ->
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = "INTERESTING FACT",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.8.sp
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(info, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 21.sp)
+                }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (hasNarration) {

@@ -166,14 +166,4 @@ val TourCatalog: List<TourDefinition> = listOf(
     EdinburghWomenWalk,
     EdinburghMaryQueenWalk,
     EdinburghCramondForthWalk
-    EdinburghUndergroundWalk,
-    EdinburghGothicGraveyardsWalk,
-    EdinburghBurkeHareWalk,
-    EdinburghDeaconBrodieWalk,
-    EdinburghWritersWalk,
-    EdinburghEnlightenmentWalk,
-    EdinburghArthursSeatWalk,
-    EdinburghWomenWalk,
-    EdinburghMaryQueenWalk,
-    EdinburghCramondForthWalk
 )

@@ -12,7 +12,8 @@ data class TourStop(
     val story: String,
     val latitude: Double,
     val longitude: Double,
-    val narrationResource: Int? = null
+    val narrationResource: Int? = null,
+    val additionalInfo: String? = null
 )
 
 enum class TourCategory(val label: String) {

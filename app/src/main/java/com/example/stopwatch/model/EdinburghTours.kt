@@ -57,7 +57,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "Public gardens below the Castle",
             story = "The gardens occupy the valley between the Old and New Towns. Their position below the Castle gives one of the city's most recognizable views across the historic centre.",
             latitude = 55.9502500,
-            longitude = -3.1994946
+            longitude = -3.1994946,
+            additionalInfo = "The floral clock in the west gardens was first planted in 1903 and is often described as the world's oldest working floral clock."
         ),
         EdinburghPlaces.scottMonument.copy(id = "02"),
         TourStop(
@@ -66,7 +67,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "Queen Street · art and Scottish history",
             story = "The gallery's portraits offer a visual route through people who shaped Scotland's history and culture. The building stands on the northern side of New Town.",
             latitude = 55.9554798,
-            longitude = -3.1936020
+            longitude = -3.1936020,
+            additionalInfo = "Opened in 1889, it was the world's first purpose-built national portrait gallery."
         ),
         TourStop(
             id = "04",
@@ -74,7 +76,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "Georgian square · New Town",
             story = "St Andrew Square is one of the planned squares in the Georgian New Town. The New Town's ordered streets and squares contrast with the Old Town's organic medieval layout.",
             latitude = 55.9544585,
-            longitude = -3.1943535
+            longitude = -3.1943535,
+            additionalInfo = "The tall column in the square commemorates Henry Dundas, 1st Viscount Melville, a powerful Scottish politician of the late 18th century."
         ),
         TourStop(
             id = "05",
@@ -82,7 +85,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "City panorama and historic monuments",
             story = "Calton Hill brings together monuments and observatory buildings above the city. The climb rewards a broad view over the New Town, Old Town and Firth of Forth direction.",
             latitude = 55.9552543,
-            longitude = -3.1827977
+            longitude = -3.1827977,
+            additionalInfo = "The Dugald Stewart Monument on the hill was designed by William Playfair and inspired by an ancient Greek monument in Athens."
         ),
         TourStop(
             id = "06",
@@ -90,7 +94,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "Calton Hill · unfinished monument",
             story = "The National Monument is one of the defining structures on Calton Hill. Its unfinished classical form is part of the distinctive skyline of Edinburgh.",
             latitude = 55.9547486,
-            longitude = -3.1818764
+            longitude = -3.1818764,
+            additionalInfo = "Modelled on the Parthenon, it was intended to honour Scottish soldiers killed in the Napoleonic Wars; construction stopped when funds ran out."
         ),
         TourStop(
             id = "07",
@@ -98,7 +103,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "Calton Hill · naval memorial",
             story = "The tower commemorates Admiral Horatio Nelson and stands among Calton Hill's collection of historic monuments and observatory buildings.",
             latitude = 55.9543570,
-            longitude = -3.1825790
+            longitude = -3.1825790,
+            additionalInfo = "A time ball was added to the tower in 1852 so ships in the Firth of Forth could set their clocks accurately."
         ),
         TourStop(
             id = "08",
@@ -106,7 +112,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "West end of the New Town",
             story = "Charlotte Square is a planned Georgian ensemble. The New Town developed from the late eighteenth century as a major example of formal neoclassical urban planning.",
             latitude = 55.9524068,
-            longitude = -3.2073074
+            longitude = -3.2073074,
+            additionalInfo = "Bute House, the official residence of Scotland's First Minister, occupies number 6 on the north side of the square."
         ),
         TourStop(
             id = "09",
@@ -114,7 +121,8 @@ val EdinburghNewTownWalk = TourDefinition(
             detail = "Charlotte Square · Robert Adam design",
             story = "Designed by Robert Adam, this townhouse interprets the lives of a wealthy family and their servants in late eighteenth- and early nineteenth-century Edinburgh.",
             latitude = 55.9524878,
-            longitude = -3.2082145
+            longitude = -3.2082145,
+            additionalInfo = "The National Trust for Scotland furnished the house using inventories and surviving objects to show how one Georgian household lived and worked."
         )
     ),
     route = listOf(
@@ -153,7 +161,8 @@ val EdinburghWaterOfLeithWalk = TourDefinition(
             detail = "Former milling community · route start",
             story = "Dean Village grew as a milling settlement beside the Water of Leith. Its surviving buildings preserve traces of Edinburgh's industrial past, including the mills that used the river's power.",
             latitude = 55.9522594,
-            longitude = -3.2182207
+            longitude = -3.2182207,
+            additionalInfo = "The nearby Dean Bridge, designed by Thomas Telford and opened in 1832, crosses the deep river gorge high above the village."
         ),
         TourStop(
             id = "02",
@@ -161,7 +170,8 @@ val EdinburghWaterOfLeithWalk = TourDefinition(
             detail = "Neoclassical riverside well",
             story = "A natural spring here became a destination for people seeking its waters. Alexander Nasmyth designed the domed neoclassical structure in the late eighteenth century.",
             latitude = 55.9552770,
-            longitude = -3.2114797
+            longitude = -3.2114797,
+            additionalInfo = "The well's central statue represents Hygeia, the Greek goddess associated with health and cleanliness."
         ),
         TourStop(
             id = "03",
@@ -169,7 +179,8 @@ val EdinburghWaterOfLeithWalk = TourDefinition(
             detail = "Historic neighbourhood by the river",
             story = "Stockbridge developed around a crossing of the Water of Leith. Its streets connect the riverside path with one of Edinburgh's established neighbourhoods.",
             latitude = 55.9579716,
-            longitude = -3.2093404
+            longitude = -3.2093404,
+            additionalInfo = "The neighbourhood takes its name from the stone bridge built across the Water of Leith in the early 19th century."
         ),
         TourStop(
             id = "04",
@@ -177,7 +188,8 @@ val EdinburghWaterOfLeithWalk = TourDefinition(
             detail = "River outflow · route finish",
             story = "The Water of Leith reaches the Firth of Forth at Leith. The Shore reflects the area's long relationship with river traffic, docks and the port.",
             latitude = 55.9765685,
-            longitude = -3.1692253
+            longitude = -3.1692253,
+            additionalInfo = "Leith's medieval harbour was already an important gateway to Edinburgh by the 14th century."
         )
     ),
     route = listOf(
@@ -211,7 +223,8 @@ val EdinburghLeithHarbourWalk = TourDefinition(
             detail = "Historic harbour district · route start",
             story = "Leith's harbour has served as Edinburgh's port for centuries. The Shore grew around the working waterfront and remains a visible meeting point of river and maritime history.",
             latitude = 55.9765685,
-            longitude = -3.1692253
+            longitude = -3.1692253,
+            additionalInfo = "Leith's medieval harbour was already an important gateway to Edinburgh by the 14th century."
         ),
         TourStop(
             id = "02",
@@ -219,7 +232,8 @@ val EdinburghLeithHarbourWalk = TourDefinition(
             detail = "Kirkgate · Mariners and Shipmasters",
             story = "This Georgian building was associated with the Incorporation of Mariners and Shipmasters. Its collections interpret the navigation, ships and working lives connected with Leith's port.",
             latitude = 55.9721884,
-            longitude = -3.1713454
+            longitude = -3.1713454,
+            additionalInfo = "Trinity House preserves the story of Leith's mariners through historic portraits, ship models and objects linked to the seafaring trades."
         ),
         TourStop(
             id = "03",
@@ -227,7 +241,8 @@ val EdinburghLeithHarbourWalk = TourDefinition(
             detail = "Constitution Street",
             story = "The church is a longstanding landmark in Leith's historic street pattern, close to the old port and the route between Kirkgate and the waterfront.",
             latitude = 55.9731467,
-            longitude = -3.1689304
+            longitude = -3.1689304,
+            additionalInfo = "The church was designed by James Gillespie Graham and opened in 1854 to serve Leith's Roman Catholic community."
         ),
         TourStop(
             id = "04",
@@ -235,7 +250,8 @@ val EdinburghLeithHarbourWalk = TourDefinition(
             detail = "Water of Leith harbour crossing",
             story = "The swing bridge marks the transition between the river channel and Leith's harbour basin. It remains part of the working waterfront's network of crossings.",
             latitude = 55.9787822,
-            longitude = -3.1699290
+            longitude = -3.1699290,
+            additionalInfo = "Its movable span could swing aside to let ships pass between the Water of Leith and the harbour."
         ),
         TourStop(
             id = "05",
@@ -243,7 +259,8 @@ val EdinburghLeithHarbourWalk = TourDefinition(
             detail = "Whisky Quay · modern waterfront industry",
             story = "The vertical distillery is a contemporary addition to Leith's maritime waterfront, carrying the area's long history of trade and production into a new industry.",
             latitude = 55.9827018,
-            longitude = -3.1754809
+            longitude = -3.1754809,
+            additionalInfo = "The nine-storey building uses a vertical, gravity-led production layout, a modern counterpart to Leith's historic warehouses and docks."
         ),
         TourStop(
             id = "06",
@@ -251,7 +268,8 @@ val EdinburghLeithHarbourWalk = TourDefinition(
             detail = "Ocean Drive · route finish",
             story = "HMY Britannia served as the Royal Family's yacht from 1953 to 1997 and is now permanently berthed in Leith. The ship travelled more than one million nautical miles during its service.",
             latitude = 55.9821463,
-            longitude = -3.1773092
+            longitude = -3.1773092,
+            additionalInfo = "Built on the Clyde and launched in 1953, Britannia was the last Royal Yacht in service."
         )
     ),
     route = listOf(
