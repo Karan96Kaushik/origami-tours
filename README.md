@@ -9,6 +9,7 @@ A simple, polished offline stopwatch built with **Kotlin** and **Jetpack Compose
 - Start / Pause / Resume / Reset
 - Lap recording (newest first)
 - Millisecond display (`MM:SS.mmm`, or `HH:MM:SS.mmm` after 1 hour)
+
 # Origami
 
 Origami is a native Android walking-tour companion built with Kotlin and Jetpack Compose. The current build presents an interactive preview of a short Smithfield route, with expandable stop stories and manual visit tracking.
@@ -38,6 +39,9 @@ Change the application id at build time with:
 1. Replace the sample itinerary with verified route stops and walking distances.
 2. Add narration files under `app/src/main/res/raw`.
 3. Implement fine and background location permission flows, geofence registration, and the foreground audio service.
+
 ## AWS CodeBuild (primary build path)
+
 # origami-tours
+
 # origami-tours

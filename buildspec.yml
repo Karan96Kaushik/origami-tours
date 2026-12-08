@@ -69,6 +69,7 @@ phases:
       - find app/build/outputs -type f \( -name "*.apk" -o -name "*.aab" \) -print
 
 artifacts:
+  name: origami-tours
   files:
     - app/build/outputs/apk/**/*.apk
     - app/build/outputs/bundle/**/*.aab

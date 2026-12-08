@@ -1,6 +1,11 @@
 package com.example.stopwatch.ui
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.location.Location
 import android.media.MediaPlayer
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -54,9 +59,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import com.google.android.gms.tasks.CancellationTokenSource
 import com.example.stopwatch.model.TourCatalog
 import com.example.stopwatch.model.TourDefinition
 import com.example.stopwatch.model.TourStop
+
+private data class NearbyTourResult(
+    val tour: TourDefinition,
+    val distanceMeters: Float
+)
 
 @Composable
 fun TourScreen(
@@ -66,7 +79,13 @@ fun TourScreen(
     var selectedTourId by rememberSaveable(tour.id) { mutableStateOf(tour.id) }
     var selectedRegion by rememberSaveable(tour.id) { mutableStateOf(tourRegion(tour)) }
     var showTourMenu by remember { mutableStateOf(false) }
-    val regionTours = TourCatalog.filter { tourRegion(it) == selectedRegion }
+    var nearbyTours by remember { mutableStateOf<List<NearbyTourResult>>(emptyList()) }
+    var isLocatingNearby by remember { mutableStateOf(false) }
+    var nearbyError by remember { mutableStateOf<String?>(null) }
+    val regionTours = when (selectedRegion) {
+        NEARBY_REGION -> nearbyTours.map { it.tour }
+        else -> TourCatalog.filter { tourRegion(it) == selectedRegion }
+    }
     val activeTour = regionTours.firstOrNull { it.id == selectedTourId } ?: regionTours.firstOrNull() ?: tour
     val tourStops = activeTour.stops
     val routeTrace = activeTour.route.map { TourMapCoordinate(it.longitude, it.latitude) }
@@ -80,6 +99,85 @@ fun TourScreen(
     val nextStopId = tourStops.firstOrNull { it.id !in visitedStops }?.id
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
+
+    fun applyNearbyLocation(location: Location?) {
+        isLocatingNearby = false
+        if (location == null) {
+            nearbyError = "Couldn't get your location. Check that location is enabled and try again."
+            return
+        }
+
+        nearbyTours = TourCatalog.map { candidate ->
+            val closestStopDistance = candidate.stops.minOf { stop ->
+                val distance = FloatArray(1)
+                Location.distanceBetween(
+                    location.latitude,
+                    location.longitude,
+                    stop.latitude,
+                    stop.longitude,
+                    distance
+                )
+                distance[0]
+            }
+            NearbyTourResult(candidate, closestStopDistance)
+        }.sortedBy { it.distanceMeters }
+        nearbyError = null
+        selectedRegion = NEARBY_REGION
+        selectedTourId = nearbyTours.first().tour.id
+    }
+
+    @SuppressLint("MissingPermission")
+    fun requestNearbyLocation() {
+        isLocatingNearby = true
+        nearbyError = null
+        LocationServices.getFusedLocationProviderClient(context)
+            .getCurrentLocation(
+                Priority.PRIORITY_BALANCED_POWER_ACCURACY,
+                CancellationTokenSource().token
+            )
+            .addOnSuccessListener(::applyNearbyLocation)
+            .addOnFailureListener {
+                isLocatingNearby = false
+                nearbyError = "Couldn't get your location. Try again in a moment."
+            }
+    }
+
+    val nearbyPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        val granted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        if (granted) {
+            requestNearbyLocation()
+        } else {
+            isLocatingNearby = false
+            nearbyError = "Allow location access to find nearby walks."
+        }
+    }
+
+    fun selectRegion(region: String) {
+        if (region == NEARBY_REGION) {
+            nearbyError = null
+            val hasPermission = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+                android.content.pm.PackageManager.PERMISSION_GRANTED ||
+                context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+            if (hasPermission) {
+                requestNearbyLocation()
+            } else {
+                nearbyPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                        Manifest.permission.ACCESS_FINE_LOCATION
+                    )
+                )
+            }
+            return
+        }
+        selectedRegion = region
+        selectedTourId = TourCatalog.first { tourRegion(it) == region }.id
+        isFullMapOpen = false
+    }
 
     LaunchedEffect(activeTour.id) {
         isFullMapOpen = false
@@ -142,13 +240,27 @@ fun TourScreen(
 
         CitySwitcher(
             selectedRegion = selectedRegion,
-            onSelect = { region ->
-                selectedRegion = region
-                selectedTourId = TourCatalog.first { tourRegion(it) == region }.id
-                isFullMapOpen = false
-            }
+            nearbyCount = nearbyTours.size,
+            isLocatingNearby = isLocatingNearby,
+            onSelect = ::selectRegion
         )
         Spacer(Modifier.height(14.dp))
+
+        if (nearbyError != null) {
+            Text(
+                text = nearbyError!!,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.padding(bottom = 10.dp)
+            )
+        } else if (selectedRegion == NEARBY_REGION) {
+            Text(
+                text = if (isLocatingNearby) "Finding walks near you…" else "Sorted by distance to each walk's closest stop.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 10.dp)
+            )
+        }
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
@@ -160,7 +272,11 @@ fun TourScreen(
                     letterSpacing = 1.sp
                 )
                 Text(
-                    text = "${regionTours.size} ${if (regionTours.size == 1) "walk" else "walks"}",
+                    text = if (selectedRegion == NEARBY_REGION) {
+                        "${regionTours.size} nearby ${if (regionTours.size == 1) "walk" else "walks"}"
+                    } else {
+                        "${regionTours.size} ${if (regionTours.size == 1) "walk" else "walks"}"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -181,8 +297,16 @@ fun TourScreen(
                             text = {
                                 Column {
                                     Text(catalogTour.title, fontWeight = FontWeight.SemiBold)
+                                    val distanceText = nearbyTours
+                                        .firstOrNull { it.tour.id == catalogTour.id }
+                                        ?.distanceMeters
+                                        ?.let(::formatDistance)
                                     Text(
-                                        "${catalogTour.stops.size} stops · ${catalogTour.durationLabel}",
+                                        listOfNotNull(
+                                            distanceText,
+                                            "${catalogTour.stops.size} stops",
+                                            catalogTour.durationLabel
+                                        ).joinToString(" · "),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -518,6 +642,8 @@ private fun BrandHeader() {
 @Composable
 private fun CitySwitcher(
     selectedRegion: String,
+    nearbyCount: Int,
+    isLocatingNearby: Boolean,
     onSelect: (String) -> Unit
 ) {
     Surface(
@@ -531,7 +657,7 @@ private fun CitySwitcher(
                 .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            listOf("LONDON", "EDINBURGH").forEach { region ->
+            listOf("LONDON", "EDINBURGH", NEARBY_REGION).forEach { region ->
                 val isSelected = region == selectedRegion
                 Surface(
                     modifier = Modifier
@@ -557,7 +683,14 @@ private fun CitySwitcher(
                             letterSpacing = 0.6.sp
                         )
                         Text(
-                            text = "${TourCatalog.count { tourRegion(it) == region }} routes",
+                            text = when (region) {
+                                NEARBY_REGION -> when {
+                                    isLocatingNearby -> "Locating…"
+                                    nearbyCount > 0 -> "$nearbyCount found"
+                                    else -> "Find closest"
+                                }
+                                else -> "${TourCatalog.count { tourRegion(it) == region }} routes"
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -570,6 +703,13 @@ private fun CitySwitcher(
 
 private fun tourRegion(tour: TourDefinition): String =
     if (tour.areaLabel.startsWith("EDINBURGH", ignoreCase = true)) "EDINBURGH" else "LONDON"
+
+private fun formatDistance(meters: Float): String = when {
+    meters < 1000f -> "${meters.toInt()} m away"
+    else -> String.format(java.util.Locale.getDefault(), "%.1f km away", meters / 1000f)
+}
+
+private const val NEARBY_REGION = "NEARBY"
 
 @Composable
 private fun FoldMark() {
