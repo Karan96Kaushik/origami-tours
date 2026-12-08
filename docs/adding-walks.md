@@ -6,11 +6,14 @@ Each walk is a `TourDefinition` in a city-specific source file under `app/src/ma
 
 Add a `TourDefinition` with:
 
-- A unique stable `id`, title, area label, introduction, duration, and walking advice.
+- A unique stable `id`, title, area label, introduction, duration, walking advice, and primary `TourCategory`.
 - Source notes and links so route provenance stays visible in the app.
 - Ordered `TourStop` entries with unique IDs, concise names, details, story text, and latitude/longitude.
 - An ordered `route` polyline made from `TourCoordinate(longitude, latitude)` values. KML coordinates use longitude first too.
 - Optional `narrationResource` on a stop and `overviewNarrationResource` on the tour. Leave them `null` when narration is not available.
+- An optional `contentWarning` for routes involving violence, crime, graveyards, medical material, or other sensitive themes.
+
+Use the shared `EdinburghPlaces` entries in `EdinburghPlaceLibrary.kt` when a landmark appears in multiple Edinburgh walks. Copy with a route-local stop ID when needed; this keeps coordinates and base facts consistent while allowing route-specific narration.
 
 Example waypoint:
 
@@ -29,6 +32,8 @@ Append the new definition to `TourCatalog`. When the catalog contains more than 
 
 ## Narration
 
-Narration MP3 files belong in `app/src/main/res/raw` and filenames must use lowercase letters, digits, and underscores. Add each resource reference to the corresponding stop or tour. The current Polly generator is specific to the Ripper Walk; add the new tour's approved narration text and stable clip IDs to `scripts/generate_tour_audio.mjs` before generating its clips.
+Narration MP3 files belong in `app/src/main/res/raw` and filenames must use lowercase letters, digits, and underscores. The Polly generator reads tour titles, introductions, route notes and stop stories from the Kotlin catalog, then creates one overview and one stop clip for each catalog tour except the Ripper Walk, whose original recordings are preserved. It uses Amy's en-GB generative voice and the `mis-api-full` AWS profile by default; `AWS_PROFILE` and `POLLY_REGION` can override those settings. Run `node scripts/generate_tour_audio.mjs --dry-run` to check the inventory before synthesis, or run it without arguments to generate missing or changed clips. Clip files are hash-checked and unchanged audio is skipped.
 
-Use details you have permission to reuse. Prefer original, concise summaries and keep source attribution with the tour data.
+Audio resource names are derived from the tour ID and stop ID (for example `tour_edinburgh_old_town_stop_01`). The screen resolves those names automatically; the original Ripper clips continue to use their existing explicit resource references.
+
+Use details you have permission to reuse. Prefer original, concise summaries and keep source attribution with the tour data. Clearly separate documented history from legend, and label map lines as indicative when the source has no pedestrian GPX/KML track.

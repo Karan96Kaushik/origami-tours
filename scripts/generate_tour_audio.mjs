@@ -171,11 +171,15 @@ async function loadTourClips() {
       const advice = kotlinString(tourArgs.walkingAdvice ?? tourArgs.advice, `${tourId} advice`)
       const summary = kotlinString(tourArgs.routeSummary ?? tourArgs.summary, `${tourId} summary`)
       const notes = kotlinString(tourArgs.sourceNotes ?? tourArgs.notes, `${tourId} notes`)
+      const warningExpression = tourArgs.contentWarning ?? tourArgs.warning
+      const contentWarning = warningExpression
+        ? `Content note: ${kotlinString(warningExpression, `${tourId} content warning`)}`
+        : ''
       clips.push({
         id: `tour_${slug}_overview`,
         tourId,
         stopId: null,
-        text: `${title}. ${introduction} Allow ${duration}. ${advice}. ${summary} ${notes}`,
+        text: `${title}. ${introduction} Allow ${duration}. ${advice}. ${summary} ${notes} ${contentWarning}`.trim(),
       })
 
       const stopsExpression = tourArgs.stops.trim()

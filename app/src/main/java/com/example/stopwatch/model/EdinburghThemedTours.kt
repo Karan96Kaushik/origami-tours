@@ -66,7 +66,7 @@ val EdinburghGothicGraveyardsWalk = themedTour(
     summary = "A cross-city cemetery route linking Old Calton, St Cuthbert's, Dean and Warriston.",
     notes = "Cemeteries are active heritage sites. Check opening and access notices, stay on paths and respect funerals and visitors.",
     sources = listOf(
-        TourSourceLink("National Trust for Scotland: Old Calton", "https://www.nts.org.uk/visit/places/old-calton-burial-ground"),
+        TourSourceLink("Historic Environment Scotland: Old Calton", "https://www.trove.scot/place/117126"),
         TourSourceLink("Edinburgh World Heritage", "https://ewh.org.uk/the-unesco-world-heritage-site/"),
         TourSourceLink("Edinburgh: Dean Village and West End", "https://edinburgh.org/neighbourhoods/west-end/")
     ),
@@ -135,7 +135,7 @@ val EdinburghWritersWalk = themedTour(
     summary = "An Old Town and New Town literary route from Lady Stair's Close to Picardy Place.",
     notes = "Some stops are businesses or ticketed venues; check opening hours and be respectful of customers. Café and hotel writing stories may be local lore unless clearly documented.",
     sources = listOf(
-        TourSourceLink("Writers' Museum", "https://www.edinburghmuseums.org.uk/venue/writers-museum"),
+        TourSourceLink("Writers' Museum", "https://cultureedinburgh.com/our-venues/writers-museum"),
         TourSourceLink("Edinburgh UNESCO City of Literature", "https://cityofliterature.com/"),
         TourSourceLink("The Balmoral: History", "https://www.roccofortehotels.com/hotels-and-resorts/the-balmoral-hotel/heritage/")
     ),
@@ -160,6 +160,7 @@ val EdinburghEnlightenmentWalk = themedTour(
     notes = "Surgeons' Hall and Camera Obscura are ticketed. Museum material can be graphic. Hutton's Section is an outdoor location on exposed, uneven ground.",
     warning = "Some medical museum displays contain graphic material.",
     sources = listOf(
+        TourSourceLink("National Museum: Dolly the Sheep", "https://www.nms.ac.uk/discover-catalogue/the-story-of-dolly-the-sheep"),
         TourSourceLink("University of Edinburgh", "https://www.ed.ac.uk/about/edinburgh"),
         TourSourceLink("National Museum of Scotland", "https://www.nms.ac.uk/national-museum-of-scotland/"),
         TourSourceLink("Surgeons' Hall Museums", "https://museum.rcsed.ac.uk/"),
@@ -210,7 +211,9 @@ val EdinburghWomenWalk = themedTour(
     summary = "An Old Town and Southside route through St Giles', Grassmarket, Surgeons' Hall and Dean Cemetery.",
     notes = "The Jenny Geddes stool story is a tradition with debated details. Check museum and cemetery opening/access information before visiting.",
     sources = listOf(
-        TourSourceLink("University of Edinburgh: Edinburgh Seven", "https://www.ed.ac.uk/alumni/services/notable-alumni/alumni-in-history/edinburgh-seven"),
+        TourSourceLink("Edinburgh Seven", "https://en.wikipedia.org/wiki/Edinburgh_Seven"),
+        TourSourceLink("BBC: Elsie Inglis", "https://www.bbc.co.uk/news/uk-scotland-edinburgh-east-fife-42172047"),
+        TourSourceLink("Elsie Inglis biography", "https://en.wikipedia.org/wiki/Elsie_Inglis"),
         TourSourceLink("Surgeons' Hall Museums", "https://museum.rcsed.ac.uk/"),
         TourSourceLink("Edinburgh World Heritage", "https://ewh.org.uk/the-unesco-world-heritage-site/")
     ),
@@ -256,7 +259,7 @@ val EdinburghCramondForthWalk = themedTour(
     summary = "Two coastal sections: Cramond's Roman fort and tidal causeway, then South Queensferry's Forth Bridge viewpoints.",
     notes = "This is not one continuous walking route; use local transit between Cramond and South Queensferry. Cramond Island's causeway floods at high tide: check official tide tables and allow a safe return window before crossing.",
     sources = listOf(
-        TourSourceLink("Historic Environment Scotland: Cramond Roman Fort", "https://www.historicenvironment.scot/visit-a-place/places/cramond-roman-fort/"),
+        TourSourceLink("Cramond Roman Fort", "https://en.wikipedia.org/wiki/Cramond_Roman_Fort"),
         TourSourceLink("Forth Bridges", "https://www.theforthbridges.org/"),
         TourSourceLink("Edinburgh: Cramond", "https://edinburgh.org/neighbourhoods/"),
         TourSourceLink("OSM attribution", "https://www.openstreetmap.org/copyright")
