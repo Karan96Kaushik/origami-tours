@@ -340,6 +340,7 @@ fun TourScreen(
             ),
             color = MaterialTheme.colorScheme.onBackground
         )
+        Text(
             text = activeTour.introduction,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
